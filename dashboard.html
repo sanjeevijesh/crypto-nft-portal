@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - CryptoHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .dashboard-container {
+            padding: 2rem 0;
+            background: var(--bg-secondary);
+            min-height: 100vh;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .dashboard-title h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .dashboard-title p {
+            color: var(--text-tertiary);
+            font-size: 0.875rem;
+        }
+        
+        .dashboard-actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+        
+        .dashboard-btn {
+            padding: 0.625rem 1.25rem;
+            border-radius: var(--radius-md);
+            font-weight: 500;
+            font-size: 0.875rem;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .btn-refresh {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn-refresh:hover {
+            background: var(--bg-tertiary);
+        }
+        
+        .btn-add {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-add:hover {
+            background: #2563eb;
+        }
+        
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: var(--primary-color);
+            opacity: 0.05;
+            border-radius: 50%;
+            transform: translate(30%, -30%);
+        }
+        
+        .stat-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-label {
+            color: var(--text-tertiary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .icon-blue {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary-color);
+        }
+        
+        .icon-green {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-color);
+        }
+        
+        .icon-purple {
+            background: rgba(139, 92, 246, 0.1);
+            color: var(--secondary-color);
+        }
+        
+        .icon-orange {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+        
+        .stat-change {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .stat-change.positive {
+            color: var(--accent-color);
+        }
+        
+        .stat-change.negative {
+            color: var(--danger-color);
+        }
+        
+        .stat-subtext {
+            color: var(--text-tertiary);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+        
+        /* Dashboard Section */
+        .dashboard-section {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .section-action {
+            color: var(--primary-color);
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        
+        .section-action:hover {
+            gap: 0.75rem;
+        }
+        
+        /* Portfolio Table */
+        .portfolio-table {
+            overflow-x: auto;
+        }
+        
+        .portfolio-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .portfolio-table th {
+            text-align: left;
+            padding: 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .portfolio-table td {
+            padding: 1rem 0.75rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .portfolio-table tr:hover {
+            background: var(--bg-secondary);
+        }
+        
+        .asset-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .asset-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .asset-details h4 {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.125rem;
+        }
+        
+        .asset-details span {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            font-family: var(--font-mono);
+        }
+        
+        /* Activity Feed */
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .activity-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+        
+        .activity-item:hover {
+            background: var(--bg-tertiary);
+        }
+        
+        .activity-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .activity-content {
+            flex: 1;
+        }
+        
+        .activity-title {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .activity-description {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .activity-time {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+        
+        .activity-amount {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+        }
+        
+        .activity-amount strong {
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .activity-amount span {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+        
+        /* Chart Container */
+        .chart-container {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+        }
+        
+        .chart-placeholder {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .chart-svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+        
+        .action-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .action-card:hover {
+            background: var(--bg-tertiary);
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--bg-primary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            margin: 0 auto 1rem;
+            color: var(--primary-color);
+        }
+        
+        .action-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .action-card p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Trending Assets */
+        .trending-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        
+        .trending-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.25rem;
+            transition: var(--transition);
+        }
+        
+        .trending-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+        }
+        
+        .trending-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .trending-crypto {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .trending-crypto-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .trending-info h4 {
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.125rem;
+        }
+        
+        .trending-info span {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+        
+        .trending-price {
+            text-align: right;
+        }
+        
+        .trending-price strong {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        .trending-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .trending-stat {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .trending-stat label {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .trending-stat value {
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .portfolio-table {
+                font-size: 0.875rem;
+            }
+            
+            .trending-grid,
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-section > div:first-child {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>CryptoHub</span>
+                </a>
+                <ul class="nav-menu">
+                    <li class="dropdown">
+                        <a href="#">Home <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home Page 1</a></li>
+                            <li><a href="home2.html">Home Page 2</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                    <li><a href="documentation.html">Docs</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                    <button class="rtl-toggle" id="rtlToggle"><i class="fas fa-align-right"></i></button>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="dashboard-container">
+        <div class="container">
+            <!-- Dashboard Header -->
+            <div class="dashboard-header">
+                <div class="dashboard-title">
+                    <h1>Portfolio Dashboard</h1>
+                    <p>Welcome back, John! Here's your portfolio overview</p>
+                </div>
+                <div class="dashboard-actions">
+                    <button class="dashboard-btn btn-refresh">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                    <button class="dashboard-btn btn-add">
+                        <i class="fas fa-plus"></i>
+                        Add Asset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Stats Cards - 4 Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Total Portfolio Value</div>
+                        </div>
+                        <div class="stat-icon icon-blue">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">$45,234.67</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        +12.5% (24h)
+                    </div>
+                    <div class="stat-subtext">Updated 2 minutes ago</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Total Profit/Loss</div>
+                        </div>
+                        <div class="stat-icon icon-green">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">+$8,432.12</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i>
+                        +23.5%
+                    </div>
+                    <div class="stat-subtext">All time performance</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <div>
+                            <div class="stat-label">Total Holdings</div>
+                        </div>
+                        <div class="stat-icon icon-purple">
+                            <i class="fas fa-layer-group"></i>
+                        </div>
+                    </div>
+                    <div class="stat-value">24 Assets</div>
+                    <div class="stat-change">
+                        <span style="color: var(--text-secondary);">12 Cryptos, 12 NFTs</span>
+                    </div>
+                    <div class="stat-subtext">Across 3 wallets</div>
+                </div>
+
+                
+            </div>
+
+            <!-- Portfolio Performance Chart -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-chart-area"></i>
+                        Portfolio Performance
+                    </h2>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button style="padding: 0.375rem 0.75rem; border: 1px solid var(--border-color); background: var(--bg-primary); border-radius: var(--radius-sm); font-size: 0.75rem; cursor: pointer; color: var(--text-primary);">24H</button>
+                        <button style="padding: 0.375rem 0.75rem; border: 1px solid var(--primary-color); background: var(--primary-color); color: white; border-radius: var(--radius-sm); font-size: 0.75rem; cursor: pointer;">7D</button>
+                        <button style="padding: 0.375rem 0.75rem; border: 1px solid var(--border-color); background: var(--bg-primary); border-radius: var(--radius-sm); font-size: 0.75rem; cursor: pointer; color: var(--text-primary);">30D</button>
+                        <button style="padding: 0.375rem 0.75rem; border: 1px solid var(--border-color); background: var(--bg-primary); border-radius: var(--radius-sm); font-size: 0.75rem; cursor: pointer; color: var(--text-primary);">1Y</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <div class="chart-placeholder">
+                        <svg class="chart-svg" viewBox="0 0 800 300">
+                            <!-- Grid Lines -->
+                            <line x1="50" y1="50" x2="750" y2="50" stroke="var(--border-color)" stroke-width="1"/>
+                            <line x1="50" y1="100" x2="750" y2="100" stroke="var(--border-color)" stroke-width="1"/>
+                            <line x1="50" y1="150" x2="750" y2="150" stroke="var(--border-color)" stroke-width="1"/>
+                            <line x1="50" y1="200" x2="750" y2="200" stroke="var(--border-color)" stroke-width="1"/>
+                            <line x1="50" y1="250" x2="750" y2="250" stroke="var(--border-color)" stroke-width="1"/>
+                            
+                            <!-- Area Chart -->
+                            <defs>
+                                <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:var(--primary-color);stop-opacity:0.3" />
+                                    <stop offset="100%" style="stop-color:var(--primary-color);stop-opacity:0" />
+                                </linearGradient>
+                            </defs>
+                            
+                            <path d="M 50,200 L 150,180 L 250,140 L 350,160 L 450,100 L 550,120 L 650,80 L 750,90 L 750,250 L 50,250 Z" 
+                                  fill="url(#chartGradient)"/>
+                            
+                            <polyline points="50,200 150,180 250,140 350,160 450,100 550,120 650,80 750,90" 
+                                      fill="none" 
+                                      stroke="var(--primary-color)" 
+                                      stroke-width="3"/>
+                            
+                            <!-- Data Points -->
+                            <circle cx="50" cy="200" r="4" fill="var(--primary-color)"/>
+                            <circle cx="150" cy="180" r="4" fill="var(--primary-color)"/>
+                            <circle cx="250" cy="140" r="4" fill="var(--primary-color)"/>
+                            <circle cx="350" cy="160" r="4" fill="var(--primary-color)"/>
+                            <circle cx="450" cy="100" r="4" fill="var(--primary-color)"/>
+                            <circle cx="550" cy="120" r="4" fill="var(--primary-color)"/>
+                            <circle cx="650" cy="80" r="4" fill="var(--primary-color)"/>
+                            <circle cx="750" cy="90" r="4" fill="var(--primary-color)"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two Column Layout -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+                <!-- Portfolio Holdings -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-coins"></i>
+                            My Holdings
+                        </h2>
+                        <a href="#" class="section-action">
+                            View All <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="portfolio-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Asset</th>
+                                    <th>Price</th>
+                                    <th>Holdings</th>
+                                    <th>Value</th>
+                                    <th>24h Change</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div class="asset-info">
+                                            <div class="asset-icon" style="background: var(--primary-color);">
+                                                <i class="fab fa-bitcoin"></i>
+                                            </div>
+                                            <div class="asset-details">
+                                                <h4>Bitcoin</h4>
+                                                <span>BTC</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="color: var(--text-primary); font-weight: 600;">$45,234.12</td>
+                                    <td style="color: var(--text-secondary);">0.5 BTC</td>
+                                    <td style="color: var(--text-primary); font-weight: 600;">$22,617.06</td>
+                                    <td>
+                                        <span class="positive">
+                                            <i class="fas fa-caret-up"></i> +2.34%
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="asset-info">
+                                            <div class="asset-icon" style="background: var(--primary-color);">
+                                                <i class="fab fa-ethereum"></i>
+                                            </div>
+                                            <div class="asset-details">
+                                                <h4>Ethereum</h4>
+                                                <span>ETH</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="color: var(--text-primary); font-weight: 600;">$2,845.67</td>
+                                    <td style="color: var(--text-secondary);">5 ETH</td>
+                                    <td style="color: var(--text-primary); font-weight: 600;">$14,228.35</td>
+                                    <td>
+                                        <span class="negative">
+                                            <i class="fas fa-caret-down"></i> -1.23%
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="asset-info">
+                                            <div class="asset-icon" style="background: var(--primary-color);">
+                                                <i class="fas fa-coins"></i>
+                                            </div>
+                                            <div class="asset-details">
+                                                <h4>Cardano</h4>
+                                                <span>ADA</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="color: var(--text-primary); font-weight: 600;">$0.5234</td>
+                                    <td style="color: var(--text-secondary);">10,000 ADA</td>
+                                    <td style="color: var(--text-primary); font-weight: 600;">$5,234.00</td>
+                                    <td>
+                                        <span class="positive">
+                                            <i class="fas fa-caret-up"></i> +5.67%
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="asset-info">
+                                            <div class="asset-icon" style="background: var(--primary-color);">
+                                                <i class="fas fa-dollar-sign"></i>
+                                            </div>
+                                            <div class="asset-details">
+                                                <h4>Solana</h4>
+                                                <span>SOL</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="color: var(--text-primary); font-weight: 600;">$98.45</td>
+                                    <td style="color: var(--text-secondary);">30 SOL</td>
+                                    <td style="color: var(--text-primary); font-weight: 600;">$2,953.50</td>
+                                    <td>
+                                        <span class="positive">
+                                            <i class="fas fa-caret-up"></i> +3.12%
+                                        </span>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="asset-info">
+                                            <div class="asset-icon" style="background: var(--primary-color);">
+                                                <i class="fas fa-seedling"></i>
+                                            </div>
+                                            <div class="asset-details">
+                                                <h4>Polygon</h4>
+                                                <span>MATIC</span>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td style="color: var(--text-primary); font-weight: 600;">$0.8923</td>
+                                    <td style="color: var(--text-secondary);">2,500 MATIC</td>
+                                    <td style="color: var(--text-primary); font-weight: 600;">$2,230.75</td>
+                                    <td>
+                                        <span class="positive">
+                                            <i class="fas fa-caret-up"></i> +1.89%
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-section">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-history"></i>
+                            Recent Activity
+                        </h2>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon icon-green">
+                                <i class="fas fa-arrow-down"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Purchased BTC</div>
+                                <div class="activity-description">Bought 0.5 BTC</div>
+                                <div class="activity-time">2 hours ago</div>
+                            </div>
+                            <div class="activity-amount">
+                                <strong>0.5 BTC</strong>
+                                <span>$22,250</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon icon-blue">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Sold ETH</div>
+                                <div class="activity-description">Sold 10 ETH</div>
+                                <div class="activity-time">5 hours ago</div>
+                            </div>
+                            <div class="activity-amount">
+                                <strong>10 ETH</strong>
+                                <span>$28,500</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon icon-purple">
+                                <i class="fas fa-image"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Minted NFT</div>
+                                <div class="activity-description">CyberPunk #1234</div>
+                                <div class="activity-time">1 day ago</div>
+                            </div>
+                            <div class="activity-amount">
+                                <strong>1 NFT</strong>
+                                <span>0.08 ETH</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon icon-orange">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Staked ADA</div>
+                                <div class="activity-description">Staking Pool ABC123</div>
+                                <div class="activity-time">2 days ago</div>
+                            </div>
+                            <div class="activity-amount">
+                                <strong>1000 ADA</strong>
+                                <span>$523</span>
+                            </div>
+                        </div>
+
+                        <div class="activity-item">
+                            <div class="activity-icon icon-green">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <div class="activity-content">
+                                <div class="activity-title">Airdrop Received</div>
+                                <div class="activity-description">NEW Token Airdrop</div>
+                                <div class="activity-time">3 days ago</div>
+                            </div>
+                            <div class="activity-amount">
+                                <strong>500 NEW</strong>
+                                <span>$150</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trending Assets - 6 Cards -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-fire"></i>
+                        Trending Assets
+                    </h2>
+                    <a href="#" class="section-action">
+                        See More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="trending-grid">
+                    <div class="trending-card">
+                        <div class="trending-header">
+                            <div class="trending-crypto">
+                                <div class="trending-crypto-icon" style="background: var(--primary-color); color: white;">
+                                    <i class="fab fa-bitcoin"></i>
+                                </div>
+                                <div class="trending-info">
+                                    <h4>Bitcoin</h4>
+                                    <span>BTC</span>
+                                </div>
+                            </div>
+                            <div class="trending-price">
+                                <strong>$45,234</strong>
+                                <div class="stat-change positive" style="font-size: 0.75rem;">
+                                    <i class="fas fa-arrow-up"></i> +2.34%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="trending-stats">
+                            <div class="trending-stat">
+                                <label>Market Cap</label>
+                                <value>$880.5B</value>
+                            </div>
+                            <div class="trending-stat">
+                                <label>24h Volume</label>
+                                <value>$28.3B</value>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="trending-card">
+                        <div class="trending-header">
+                            <div class="trending-crypto">
+                                <div class="trending-crypto-icon" style="background: var(--primary-color); color: white;">
+                                    <i class="fab fa-ethereum"></i>
+                                </div>
+                                <div class="trending-info">
+                                    <h4>Ethereum</h4>
+                                    <span>ETH</span>
+                                </div>
+                            </div>
+                            <div class="trending-price">
+                                <strong>$2,845</strong>
+                                <div class="stat-change negative" style="font-size: 0.75rem;">
+                                    <i class="fas fa-arrow-down"></i> -1.23%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="trending-stats">
+                            <div class="trending-stat">
+                                <label>Market Cap</label>
+                                <value>$341.8B</value>
+                            </div>
+                            <div class="trending-stat">
+                                <label>24h Volume</label>
+                                <value>$15.7B</value>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="trending-card">
+                        <div class="trending-header">
+                            <div class="trending-crypto">
+                                <div class="trending-crypto-icon" style="background: var(--primary-color); color: white;">
+                                    <i class="fas fa-dollar-sign"></i>
+                                </div>
+                                <div class="trending-info">
+                                    <h4>Solana</h4>
+                                    <span>SOL</span>
+                                </div>
+                            </div>
+                            <div class="trending-price">
+                                <strong>$98.45</strong>
+                                <div class="stat-change positive" style="font-size: 0.75rem;">
+                                    <i class="fas fa-arrow-up"></i> +3.12%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="trending-stats">
+                            <div class="trending-stat">
+                                <label>Market Cap</label>
+                                <value>$41.2B</value>
+                            </div>
+                            <div class="trending-stat">
+                                <label>24h Volume</label>
+                                <value>$2.8B</value>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="trending-card">
+                        <div class="trending-header">
+                            <div class="trending-crypto">
+                                <div class="trending-crypto-icon" style="background: var(--primary-color); color: white;">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                                <div class="trending-info">
+                                    <h4>Cardano</h4>
+                                    <span>ADA</span>
+                                </div>
+                            </div>
+                            <div class="trending-price">
+                                <strong>$0.5234</strong>
+                                <div class="stat-change positive" style="font-size: 0.75rem;">
+                                    <i class="fas fa-arrow-up"></i> +5.67%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="trending-stats">
+                            <div class="trending-stat">
+                                <label>Market Cap</label>
+                                <value>$18.4B</value>
+                            </div>
+                            <div class="trending-stat">
+                                <label>24h Volume</label>
+                                <value>$891M</value>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="trending-card">
+                        <div class="trending-header">
+                            <div class="trending-crypto">
+                                <div class="trending-crypto-icon" style="background: var(--primary-color); color: white;">
+                                    <i class="fas fa-seedling"></i>
+                                </div>
+                                <div class="trending-info">
+                                    <h4>Polygon</h4>
+                                    <span>MATIC</span>
+                                </div>
+                            </div>
+                            <div class="trending-price">
+                                <strong>$0.8923</strong>
+                                <div class="stat-change positive" style="font-size: 0.75rem;">
+                                    <i class="fas fa-arrow-up"></i> +1.89%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="trending-stats">
+                            <div class="trending-stat">
+                                <label>Market Cap</label>
+                                <value>$8.2B</value>
+                            </div>
+                            <div class="trending-stat">
+                                <label>24h Volume</label>
+                                <value>$456M</value>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="trending-card">
+                        <div class="trending-header">
+                            <div class="trending-crypto">
+                                <div class="trending-crypto-icon" style="background: var(--primary-color); color: white;">
+                                    <i class="fas fa-link"></i>
+                                </div>
+                                <div class="trending-info">
+                                    <h4>Chainlink</h4>
+                                    <span>LINK</span>
+                                </div>
+                            </div>
+                            <div class="trending-price">
+                                <strong>$14.67</strong>
+                                <div class="stat-change positive" style="font-size: 0.75rem;">
+                                    <i class="fas fa-arrow-up"></i> +4.21%
+                                </div>
+                            </div>
+                        </div>
+                        <div class="trending-stats">
+                            <div class="trending-stat">
+                                <label>Market Cap</label>
+                                <value>$8.7B</value>
+                            </div>
+                            <div class="trending-stat">
+                                <label>24h Volume</label>
+                                <value>$523M</value>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions - 6 Cards -->
+            <div class="dashboard-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-bolt"></i>
+                        Quick Actions
+                    </h2>
+                </div>
+                <div class="quick-actions">
+                    <div class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3>Buy Crypto</h3>
+                        <p>Purchase cryptocurrencies with credit card or bank transfer</p>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>Trade Assets</h3>
+                        <p>Swap between different cryptocurrencies instantly</p>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h3>Set Alerts</h3>
+                        <p>Create price alerts for your favorite assets</p>
+                    </div>
+
+                    
+
+                    <div class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <h3>Tax Report</h3>
+                        <p>Generate comprehensive tax reports for your transactions</p>
+                    </div>
+
+                    <div class="action-card">
+                        <div class="action-icon">
+                            <i class="fas fa-download"></i>
+                        </div>
+                        <h3>Export Data</h3>
+                        <p>Download your portfolio and transaction history</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <a href="index.html" class="footer-logo"><i class="fas fa-cube"></i><span>CryptoHub</span></a>
+                    <p>Your trusted source for cryptocurrency and NFT news, analytics, and portfolio management.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="integration.html">Integration</a></li>
+                        <li><a href="changelog.html">Changelog</a></li>
+                        <li><a href="status.html">Status</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="documentation.html">Documentation</a></li>
+                        <li><a href="api-docs.html">API Docs</a></li>
+                        <li><a href="support.html">Support</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="404.html">404 Page</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="cookies.html">Cookie Policy</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="compliance.html">Compliance</a></li>
+                        <li><a href="security.html">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ASR CryptoHub. All rights reserved.</p>
+                <p>Powered by ASR</p>
+                
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

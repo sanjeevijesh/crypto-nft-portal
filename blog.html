@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog - CryptoHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-content {
+            padding: 4rem 0;
+            min-height: 60vh;
+        }
+        
+        .blog-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .blog-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .blog-categories {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+        
+        .category-tag {
+            padding: 0.6rem 1.5rem;
+            background: var(--bg-secondary);
+            border: 2px solid transparent;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .category-tag:hover,
+        .category-tag.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+        }
+        
+        .featured-post {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .featured-post:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .featured-image {
+            background: var(--primary-color);
+            min-height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+        }
+        
+        .featured-content {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .post-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        .post-meta span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .featured-content h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .featured-content p {
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+        
+        .read-more {
+            color: var(--primary-color);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+        
+        .read-more:hover {
+            gap: 1rem;
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .blog-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .blog-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .blog-image {
+            background: var(--primary-color);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+        
+        .blog-content {
+            padding: 1.5rem;
+        }
+        
+        .blog-category {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            background: var(--primary-color);
+            color: white;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+        
+        .blog-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.4;
+        }
+        
+        .blog-content p {
+            opacity: 0.8;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .blog-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(102, 126, 234, 0.2);
+            font-size: 0.85rem;
+            opacity: 0.7;
+        }
+        
+        .author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .author-avatar {
+            width: 30px;
+            height: 30px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .newsletter-section {
+            background: var(--primary-color);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            color: white;
+            margin-top: 3rem;
+        }
+        
+        .newsletter-section h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .newsletter-section p {
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.8rem 1.2rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+        }
+        
+        .newsletter-form button {
+            padding: 0.8rem 2rem;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 3rem;
+        }
+        
+        .pagination button {
+            padding: 0.6rem 1.2rem;
+            background: var(--bg-secondary);
+            border: 2px solid transparent;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+        
+        .pagination button:hover,
+        .pagination button.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+        }
+        
+        @media (max-width: 968px) {
+            .featured-post {
+                grid-template-columns: 1fr;
+            }
+            
+            .featured-image {
+                min-height: 250px;
+            }
+            
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .blog-header h1 {
+                font-size: 2rem;
+            }
+            
+            .newsletter-section {
+                padding: 2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .newsletter-form input {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>CryptoHub</span>
+                </a>
+                <ul class="nav-menu">
+                    <li class="dropdown"><a href="#">Home <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="index.html">Home Page 1</a></li><li><a href="home2.html">Home Page 2</a></li></ul></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="documentation.html">Docs</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                    <button class="rtl-toggle" id="rtlToggle"><i class="fas fa-align-right"></i></button>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-content">
+        <div class="container">
+            <div class="blog-header">
+                <h1>CryptoHub Blog</h1>
+                <p>Stay informed with the latest news, insights, and expert analysis on cryptocurrency markets, NFTs, DeFi, and blockchain technology.</p>
+            </div>
+
+            <!-- Category Filter -->
+           
+
+            
+
+            <!-- Blog Grid -->
+            <div class="blog-grid">
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">DeFi</span>
+                        <h3>Top 5 DeFi Protocols to Watch in 2024</h3>
+                        <p>Discover the most promising decentralized finance protocols that are reshaping how we think about lending, borrowing, and yield farming.</p>
+                        <div class="blog-footer">
+                            <div class="author">
+                                <div class="author-avatar">SM</div>
+                                <span>Sarah Mitchell</span>
+                            </div>
+                            <span>Feb 8, 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">NFTs</span>
+                        <h3>NFT Market Recovery: Blue-Chip Collections Making a Comeback</h3>
+                        <p>Analysis of floor price trends, trading volume spikes, and renewed interest in established NFT projects like BAYC and Azuki.</p>
+                        <div class="blog-footer">
+                            <div class="author">
+                                <div class="author-avatar">JC</div>
+                                <span>James Chen</span>
+                            </div>
+                            <span>Feb 7, 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Security</span>
+                        <h3>Essential Wallet Security: Protecting Your Crypto Assets</h3>
+                        <p>A comprehensive guide to securing your cryptocurrency wallets, from hardware security to recognizing common phishing attacks.</p>
+                        <div class="blog-footer">
+                            <div class="author">
+                                <div class="author-avatar">ER</div>
+                                <span>Emily Rodriguez</span>
+                            </div>
+                            <span>Feb 6, 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Market Analysis</span>
+                        <h3>Ethereum Layer-2 Solutions: Scaling Analysis and Comparison</h3>
+                        <p>Deep dive into Arbitrum, Optimism, and zkSync - comparing transaction costs, speed, and ecosystem growth.</p>
+                        <div class="blog-footer">
+                            <div class="author">
+                                <div class="author-avatar">MK</div>
+                                <span>Michael Kim</span>
+                            </div>
+                            <span>Feb 5, 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Tutorials</span>
+                        <h3>How to Track Your Crypto Portfolio Like a Pro</h3>
+                        <p>Step-by-step guide to setting up automated portfolio tracking, calculating returns, and preparing for tax season.</p>
+                        <div class="blog-footer">
+                            <div class="author">
+                                <div class="author-avatar">LS</div>
+                                <span>Lisa Santos</span>
+                            </div>
+                            <span>Feb 4, 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">News</span>
+                        <h3>Major Exchange Announces Support for 50+ New Tokens</h3>
+                        <p>Breaking down the latest exchange listings and what this means for altcoin liquidity and accessibility.</p>
+                        <div class="blog-footer">
+                            <div class="author">
+                                <div class="author-avatar">DL</div>
+                                <span>David Lee</span>
+                            </div>
+                            <span>Feb 3, 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Market Analysis</span>
+                        <h3>Altcoin Season Indicators: What the Data Shows</h3>
+                        <p>Technical analysis of market dominance, Bitcoin correlation patterns, and historical altcoin performance cycles.</p>
+                        <div class="blog-footer">
+                            <div class="author">
+                                <div class="author-avatar">AN</div>
+                                <span>Alex Nguyen</span>
+                            </div>
+                            <span>Feb 2, 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">DeFi</span>
+                        <h3>AI-Powered Trading Bots: Opportunities and Risks</h3>
+                        <p>Exploring the rise of algorithmic trading in crypto markets and how machine learning is changing the game.</p>
+                        <div class="blog-footer">
+                            <div class="author">
+                                <div class="author-avatar">RP</div>
+                                <span>Rachel Park</span>
+                            </div>
+                            <span>Feb 1, 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">News</span>
+                        <h3>Global Crypto Regulation: Country-by-Country Breakdown</h3>
+                        <p>Comprehensive overview of how different nations are approaching cryptocurrency legislation and enforcement.</p>
+                        <div class="blog-footer">
+                            <div class="author">
+                                <div class="author-avatar">TW</div>
+                                <span>Thomas Wright</span>
+                            </div>
+                            <span>Jan 31, 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">NFTs</span>
+                        <h3>NFT Gaming: The Rise of Play-to-Earn Economies</h3>
+                        <p>How blockchain gaming is creating new economic models and opportunities for players worldwide.</p>
+                        <div class="blog-footer">
+                            <div class="author">
+                                <div class="author-avatar">KJ</div>
+                                <span>Kevin Johnson</span>
+                            </div>
+                            <span>Jan 30, 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Tutorials</span>
+                        <h3>Understanding Gas Fees: A Beginner's Guide</h3>
+                        <p>Everything you need to know about transaction costs on different blockchain networks and how to optimize them.</p>
+                        <div class="blog-footer">
+                            <div class="author">
+                                <div class="author-avatar">NB</div>
+                                <span>Nina Brown</span>
+                            </div>
+                            <span>Jan 29, 2024</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Market Analysis</span>
+                        <h3>Crypto Market Sentiment Analysis: Reading the Signals</h3>
+                        <p>Learn how to interpret social media trends, whale movements, and on-chain data to predict market movements.</p>
+                        <div class="blog-footer">
+                            <div class="author">
+                                <div class="author-avatar">BT</div>
+                                <span>Brian Taylor</span>
+                            </div>
+                            <span>Jan 28, 2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pagination -->
+            
+
+            <!-- Newsletter Section -->
+            <div class="newsletter-section">
+                <h2><i class="fas fa-envelope"></i> Subscribe to Our Newsletter</h2>
+                <p>Get the latest crypto news, market analysis, and exclusive insights delivered directly to your inbox every week.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email address" required>
+                    <button type="submit">Subscribe Now <i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column"><a href="index.html" class="footer-logo"><i class="fas fa-cube"></i><span>CryptoHub</span></a><p>Your trusted source for cryptocurrency and NFT news, analytics, and portfolio management.</p><div class="social-links"><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-telegram"></i></a><a href="#"><i class="fab fa-discord"></i></a></div></div>
+                <div class="footer-column"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="integration.html">Integration</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="status.html">Status</a></li></ul></div>
+                <div class="footer-column"><h4>Resources</h4><ul><li><a href="documentation.html">Documentation</a></li><li><a href="api-docs.html">API Docs</a></li><li><a href="support.html">Support</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="404.html">404 Page</a></li></ul></div>
+                <div class="footer-column"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="cookies.html">Cookie Policy</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="compliance.html">Compliance</a></li><li><a href="security.html">Security</a></li></ul></div>
+            </div>
+           <div class="footer-bottom">
+                <p>&copy; 2026 ASR CryptoHub. All rights reserved.</p>
+                <p>Powered by ASR</p>
+                
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

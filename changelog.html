@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Changelog - CryptoHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-content {
+            padding: 4rem 0;
+            min-height: 60vh;
+        }
+        
+        .changelog-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .changelog-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .changelog-header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .version-section {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .version-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .version-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .version-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+        
+        .version-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .badge-latest {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .badge-stable {
+            background: #10b981;
+            color: white;
+        }
+        
+        .badge-beta {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .version-date {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .changelog-category {
+            margin-bottom: 1.5rem;
+        }
+        
+        .category-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+        }
+        
+        .category-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .icon-new { background: #10b981; color: white; }
+        .icon-improved { background: #3b82f6; color: white; }
+        .icon-fixed { background: #f59e0b; color: white; }
+        .icon-deprecated { background: #ef4444; color: white; }
+        .icon-security { background: #8b5cf6; color: white; }
+        
+        .changelog-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .changelog-list li {
+            padding-left: 1.5rem;
+            margin-bottom: 0.6rem;
+            position: relative;
+            line-height: 1.6;
+        }
+        
+        .changelog-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .code-inline {
+            background: rgba(139, 92, 246, 0.1);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: var(--primary-color);
+        }
+        
+       .highlight {
+    background: transparent;  /* NO background */
+    padding: 0;
+    font-weight: 700;  /* Bold text */
+    color: var(--primary-color);  /* Blue text color */
+}
+        
+        .subscribe-section {
+            background: var(--primary-color);
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            color: white;
+            margin-top: 3rem;
+        }
+        
+        .subscribe-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .subscribe-section p {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        
+        .subscribe-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .subscribe-form input {
+            flex: 1;
+            min-width: 250px;
+            padding: 0.8rem 1.2rem;
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: 1rem;
+        }
+        
+        .subscribe-form button {
+            padding: 0.8rem 2rem;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .subscribe-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        @media (max-width: 768px) {
+            .version-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .version-number {
+                font-size: 1.5rem;
+            }
+            
+            .subscribe-form {
+                flex-direction: column;
+            }
+            
+            .subscribe-form input {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>CryptoHub</span>
+                </a>
+                <ul class="nav-menu">
+                    <li class="dropdown"><a href="#">Home <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="index.html">Home Page 1</a></li><li><a href="home2.html">Home Page 2</a></li></ul></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="documentation.html">Docs</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                    <button class="rtl-toggle" id="rtlToggle"><i class="fas fa-align-right"></i></button>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-content">
+        <div class="container">
+            <div class="changelog-header">
+                <h1>Changelog</h1>
+                <p>Stay updated with the latest features, improvements, and bug fixes. We're constantly evolving to bring you the best cryptocurrency and NFT tracking experience.</p>
+            </div>
+
+            <!-- Version 3.2.0 -->
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-title">
+                        <span class="version-number">v3.2.0</span>
+                        <span class="version-badge badge-latest">Latest</span>
+                    </div>
+                    <div class="version-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        February 10, 2024
+                    </div>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-new"><i class="fas fa-plus"></i></span>
+                        New Features
+                    </h4>
+                    <ul class="changelog-list">
+                        <li><span class="highlight">Advanced NFT Analytics Dashboard</span> - Track floor price trends, volume spikes, and whale movements across multiple marketplaces</li>
+                        <li><span class="highlight">Multi-Chain Portfolio Tracker</span> - Support for Ethereum, Polygon, Arbitrum, Optimism, and Base networks with real-time synchronization</li>
+                        <li><span class="highlight">AI-Powered Price Predictions</span> - Machine learning models now provide 24-hour price forecasts with 78% accuracy</li>
+                        <li>Customizable alert system with Discord, Telegram, and Email notifications for price movements and wallet activities</li>
+                        <li>Gas fee optimizer that suggests optimal transaction times to save up to 40% on network fees</li>
+                        <li>New <span class="code-inline">Dark Mode Pro</span> theme with OLED-friendly colors and reduced eye strain</li>
+                    </ul>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-improved"><i class="fas fa-arrow-up"></i></span>
+                        Improvements
+                    </h4>
+                    <ul class="changelog-list">
+                        <li>Dashboard loading speed improved by 65% through optimized data caching and lazy loading</li>
+                        <li>Enhanced mobile experience with touch-optimized charts and gesture controls</li>
+                        <li>Portfolio calculation now updates every 10 seconds (previously 30 seconds) for better accuracy</li>
+                        <li>Improved search functionality with fuzzy matching and instant results for 10,000+ tokens</li>
+                        <li>Better wallet connection stability with automatic reconnection on network changes</li>
+                    </ul>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-fixed"><i class="fas fa-wrench"></i></span>
+                        Bug Fixes
+                    </h4>
+                    <ul class="changelog-list">
+                        <li>Fixed incorrect USD conversion for certain ERC-20 tokens on Polygon network</li>
+                        <li>Resolved chart rendering issues on Safari browser for iOS devices</li>
+                        <li>Fixed notification duplication when multiple price alerts triggered simultaneously</li>
+                        <li>Corrected timezone display issues in transaction history for users in GMT+8 and GMT-5</li>
+                        <li>Fixed memory leak in real-time price update system that affected long sessions</li>
+                    </ul>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-security"><i class="fas fa-shield-alt"></i></span>
+                        Security Updates
+                    </h4>
+                    <ul class="changelog-list">
+                        <li>Implemented end-to-end encryption for all API communications</li>
+                        <li>Added two-factor authentication with hardware key support (YubiKey, Google Titan)</li>
+                        <li>Enhanced phishing protection with verified contract address highlighting</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Version 3.1.5 -->
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-title">
+                        <span class="version-number">v3.1.5</span>
+                        <span class="version-badge badge-stable">Stable</span>
+                    </div>
+                    <div class="version-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        January 28, 2024
+                    </div>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-new"><i class="fas fa-plus"></i></span>
+                        New Features
+                    </h4>
+                    <ul class="changelog-list">
+                        <li><span class="highlight">NFT Rarity Checker</span> - Instantly evaluate NFT rarity scores across 50+ major collections</li>
+                        <li><span class="highlight">Tax Report Generator</span> - Export comprehensive transaction reports for tax filing in CSV and PDF formats</li>
+                        <li>Social sentiment analysis showing community mood from Twitter, Reddit, and Discord</li>
+                        <li>Watchlist folders to organize tracked assets into custom categories</li>
+                        <li>Portfolio performance comparison against Bitcoin, Ethereum, and S&P 500</li>
+                    </ul>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-improved"><i class="fas fa-arrow-up"></i></span>
+                        Improvements
+                    </h4>
+                    <ul class="changelog-list">
+                        <li>Added support for 500+ new tokens including trending meme coins and DeFi protocols</li>
+                        <li>Enhanced chart visualization with volume overlays and candlestick patterns</li>
+                        <li>Improved API response time by 40% through database query optimization</li>
+                        <li>Better error messages with actionable solutions for common connection issues</li>
+                    </ul>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-fixed"><i class="fas fa-wrench"></i></span>
+                        Bug Fixes
+                    </h4>
+                    <ul class="changelog-list">
+                        <li>Fixed staking rewards calculation for Ethereum 2.0 validators</li>
+                        <li>Resolved issue where custom token additions weren't syncing across devices</li>
+                        <li>Fixed export functionality failing for portfolios with 1000+ transactions</li>
+                        <li>Corrected NFT image loading issues on collections with IPFS metadata</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Version 3.1.0 -->
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-title">
+                        <span class="version-number">v3.1.0</span>
+                    </div>
+                    <div class="version-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        January 15, 2024
+                    </div>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-new"><i class="fas fa-plus"></i></span>
+                        New Features
+                    </h4>
+                    <ul class="changelog-list">
+                        <li><span class="highlight">DeFi Protocol Integration</span> - Track your positions in Uniswap, Aave, Compound, and 20+ other protocols</li>
+                        <li><span class="highlight">Whale Tracker</span> - Monitor large wallet movements and get notified of significant transfers</li>
+                        <li>Historical portfolio snapshots with daily, weekly, and monthly performance analytics</li>
+                        <li>Cross-exchange arbitrage detector to identify profitable trading opportunities</li>
+                        <li>Smart contract interaction history with decoded function calls</li>
+                    </ul>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-improved"><i class="fas fa-arrow-up"></i></span>
+                        Improvements
+                    </h4>
+                    <ul class="changelog-list">
+                        <li>Redesigned navigation menu with improved accessibility and keyboard shortcuts</li>
+                        <li>Added drag-and-drop functionality for dashboard widget customization</li>
+                        <li>Enhanced data export with support for Excel, Google Sheets, and QuickBooks formats</li>
+                        <li>Implemented progressive web app (PWA) features for offline data access</li>
+                    </ul>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-fixed"><i class="fas fa-wrench"></i></span>
+                        Bug Fixes
+                    </h4>
+                    <ul class="changelog-list">
+                        <li>Fixed incorrect profit/loss calculations for tokens with decimal places greater than 18</li>
+                        <li>Resolved WebSocket disconnection issues during high market volatility</li>
+                        <li>Fixed duplicate transaction entries appearing in multi-signature wallet imports</li>
+                        <li>Corrected token logo display for newly launched tokens</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Version 3.0.0 -->
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-title">
+                        <span class="version-number">v3.0.0</span>
+                    </div>
+                    <div class="version-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        December 20, 2023
+                    </div>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-new"><i class="fas fa-plus"></i></span>
+                        Major Release
+                    </h4>
+                    <ul class="changelog-list">
+                        <li><span class="highlight">Complete Platform Redesign</span> - Modern UI with improved user experience and intuitive navigation</li>
+                        <li><span class="highlight">Real-Time Price Updates</span> - Live price feeds with sub-second latency using WebSocket technology</li>
+                        <li><span class="highlight">Advanced Charting Tools</span> - TradingView integration with 100+ technical indicators</li>
+                        <li><span class="highlight">Portfolio Analytics Engine</span> - Comprehensive performance metrics, risk analysis, and diversification scores</li>
+                        <li>Support for 15+ blockchain networks including Solana, Avalanche, and BNB Chain</li>
+                        <li>Built-in news aggregator with AI-powered relevance scoring</li>
+                        <li>One-click portfolio sharing with customizable privacy settings</li>
+                    </ul>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-improved"><i class="fas fa-arrow-up"></i></span>
+                        Improvements
+                    </h4>
+                    <ul class="changelog-list">
+                        <li>Migrated to new infrastructure with 99.9% uptime SLA</li>
+                        <li>Implemented CDN for 70% faster asset loading globally</li>
+                        <li>Enhanced security with SOC 2 Type II compliance</li>
+                        <li>Added support for 50+ languages with community translations</li>
+                    </ul>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-deprecated"><i class="fas fa-exclamation-triangle"></i></span>
+                        Deprecated
+                    </h4>
+                    <ul class="changelog-list">
+                        <li>Legacy API v1 endpoints will be sunset on March 31, 2024 - please migrate to API v2</li>
+                        <li>Manual CSV import feature replaced by automatic blockchain scanning</li>
+                        <li>Old mobile apps (v2.x) will no longer receive updates - upgrade to v3.x recommended</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Version 2.9.2 -->
+            <div class="version-section">
+                <div class="version-header">
+                    <div class="version-title">
+                        <span class="version-number">v2.9.2</span>
+                    </div>
+                    <div class="version-date">
+                        <i class="fas fa-calendar-alt"></i>
+                        November 30, 2023
+                    </div>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-fixed"><i class="fas fa-wrench"></i></span>
+                        Bug Fixes & Patches
+                    </h4>
+                    <ul class="changelog-list">
+                        <li>Critical security patch for wallet connection vulnerability (CVE-2023-XXXX)</li>
+                        <li>Fixed price feed disruption affecting certain DEX-listed tokens</li>
+                        <li>Resolved data synchronization issues between mobile and web platforms</li>
+                        <li>Fixed incorrect fee calculations for Binance Smart Chain transactions</li>
+                        <li>Corrected NFT metadata parsing errors for OpenSea and Rarible collections</li>
+                    </ul>
+                </div>
+
+                <div class="changelog-category">
+                    <h4 class="category-title">
+                        <span class="category-icon icon-improved"><i class="fas fa-arrow-up"></i></span>
+                        Performance Updates
+                    </h4>
+                    <ul class="changelog-list">
+                        <li>Optimized database queries reducing server response time by 35%</li>
+                        <li>Implemented browser caching for frequently accessed data</li>
+                        <li>Reduced JavaScript bundle size by 25% through code splitting</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Subscribe Section -->
+            
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column"><a href="index.html" class="footer-logo"><i class="fas fa-cube"></i><span>CryptoHub</span></a><p>Your trusted source for cryptocurrency and NFT news, analytics, and portfolio management.</p><div class="social-links"><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-telegram"></i></a><a href="#"><i class="fab fa-discord"></i></a></div></div>
+                <div class="footer-column"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="integration.html">Integration</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="status.html">Status</a></li></ul></div>
+                <div class="footer-column"><h4>Resources</h4><ul><li><a href="documentation.html">Documentation</a></li><li><a href="api-docs.html">API Docs</a></li><li><a href="support.html">Support</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="404.html">404 Page</a></li></ul></div>
+                <div class="footer-column"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="cookies.html">Cookie Policy</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="compliance.html">Compliance</a></li><li><a href="security.html">Security</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ASR CryptoHub. All rights reserved.</p>
+                <p>Powered by ASR</p>
+                
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

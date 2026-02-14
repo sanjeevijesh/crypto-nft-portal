@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing - CryptoHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-content { padding: 4rem 0; min-height: 60vh; }
+        .page-header { text-align: center; margin-bottom: 3rem; }
+        .page-header h1 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .content-section { background: var(--bg-secondary); padding: 2rem; border-radius: var(--radius-lg); margin-bottom: 2rem; }
+        .content-section h2 { margin-bottom: 1rem; color: var(--primary-color); }
+        .content-section p { line-height: 1.8; margin-bottom: 1rem; }
+        .content-section ul { margin-left: 2rem; margin-bottom: 1rem; }
+        .content-section li { margin-bottom: 0.5rem; line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>CryptoHub</span>
+                </a>
+                <ul class="nav-menu">
+                    <li class="dropdown">
+                        <a href="#">Home <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home Page 1</a></li>
+                            <li><a href="home2.html">Home Page 2</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="documentation.html">Docs</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                    <button class="rtl-toggle" id="rtlToggle"><i class="fas fa-align-right"></i></button>
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Choose Your Plan</h1>
+            </div>
+            
+<div class="content-section">
+    <h2>Flexible Pricing for Everyone</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem;">
+        <div style="background: var(--bg-primary); padding: 2rem; border-radius: var(--radius-lg); border: 2px solid var(--border-color);">
+            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Free</h3>
+            <div style="font-size: 3rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1rem;">$0<span style="font-size: 1rem; font-weight: 400;">/month</span></div>
+            <ul style="list-style: none; margin-left: 0;">
+                <li style="margin-bottom: 0.75rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Track up to 10 cryptocurrencies</li>
+                <li style="margin-bottom: 0.75rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Basic portfolio tracking</li>
+                <li style="margin-bottom: 0.75rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Market news updates</li>
+                <li style="margin-bottom: 0.75rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Community support</li>
+            </ul>
+            <a href="signup.html" class="btn btn-outline btn-block" style="margin-top: 1.5rem;">Get Started</a>
+        </div>
+        <div style="background: var(--bg-primary); padding: 2rem; border-radius: var(--radius-lg); border: 2px solid var(--primary-color); position: relative;">
+            <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--primary-color); color: white; padding: 0.25rem 1rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600;">POPULAR</div>
+            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Pro</h3>
+            <div style="font-size: 3rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1rem;">$29<span style="font-size: 1rem; font-weight: 400;">/month</span></div>
+            <ul style="list-style: none; margin-left: 0;">
+                <li style="margin-bottom: 0.75rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Unlimited cryptocurrency tracking</li>
+                <li style="margin-bottom: 0.75rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Advanced analytics & charts</li>
+                <li style="margin-bottom: 0.75rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Price alerts & notifications</li>
+                <li style="margin-bottom: 0.75rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>NFT portfolio tracking</li>
+                
+            </ul>
+            <a href="signup.html" class="btn btn-primary btn-block" style="margin-top: 1.5rem;">Start Free Trial</a>
+        </div>
+        <div style="background: var(--bg-primary); padding: 2rem; border-radius: var(--radius-lg); border: 2px solid var(--border-color);">
+            <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Enterprise</h3>
+            <div style="font-size: 3rem; font-weight: 700; color: var(--primary-color); margin-bottom: 1rem;">Custom</div>
+            <ul style="list-style: none; margin-left: 0;">
+                <li style="margin-bottom: 0.75rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Everything in Pro</li>
+                <li style="margin-bottom: 0.75rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>API access</li>
+                <li style="margin-bottom: 0.75rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Custom integrations</li>
+                <li style="margin-bottom: 0.75rem;"><i class="fas fa-check" style="color: var(--accent-color); margin-right: 0.5rem;"></i>Dedicated account manager</li>
+                
+            <a href="#" class="btn btn-outline btn-block" style="margin-top: 1.5rem;">Contact Sales</a>
+        </div>
+    </div>
+</div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <a href="index.html" class="footer-logo"><i class="fas fa-cube"></i><span>CryptoHub</span></a>
+                    <p>Your trusted source for cryptocurrency and NFT news, analytics, and portfolio management.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="integration.html">Integration</a></li>
+                        <li><a href="changelog.html">Changelog</a></li>
+                        <li><a href="status.html">Status</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="documentation.html">Documentation</a></li>
+                        <li><a href="api-docs.html">API Docs</a></li>
+                        <li><a href="support.html">Support</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="404.html">404 Page</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="cookies.html">Cookie Policy</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="compliance.html">Compliance</a></li>
+                        <li><a href="security.html">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ASR CryptoHub. All rights reserved.</p>
+                <p>Powered by ASR</p>
+                
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

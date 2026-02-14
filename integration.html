@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integration - CryptoHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-content {
+            padding: 4rem 0;
+            min-height: 60vh;
+        }
+        
+        .integration-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .integration-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .integration-header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        .integration-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--bg-secondary);
+            flex-wrap: wrap;
+        }
+        
+        .integration-tab {
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+            color: inherit;
+        }
+        
+        .integration-tab:hover {
+            color: var(--primary-color);
+        }
+        
+        .integration-tab.active {
+            color: var(--primary-color);
+        }
+        
+        .integration-tab.active:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--primary-color);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .content-section {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+        }
+        
+        .content-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .content-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.8rem;
+            margin-top: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .content-section p {
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        
+        .content-section ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .content-section li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        
+        .integration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .integration-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .integration-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+        }
+        
+        .integration-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 1rem;
+        }
+        
+        .integration-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: inherit;
+        }
+        
+        .integration-card p {
+            font-size: 0.95rem;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+        
+        .integration-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: var(--radius-sm);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+        }
+        
+        .badge-official {
+            background: #10b981;
+            color: white;
+        }
+        
+        .badge-partner {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .badge-coming {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .code-block {
+            background: rgba(142, 129, 129, 0.3);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            margin: 1rem 0;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .code-block code {
+            color: #d81212;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .feature-list li {
+            padding-left: 1.5rem;
+            margin-bottom: 0.8rem;
+            position: relative;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .cta-section {
+            background: var(--primary-color);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            color: white;
+            margin-top: 3rem;
+        }
+        
+        .cta-section h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .cta-button {
+            padding: 0.8rem 2rem;
+            border: 2px solid white;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .cta-button.primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            color: white;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.8;
+        }
+        
+        @media (max-width: 768px) {
+            .integration-header h1 {
+                font-size: 2rem;
+            }
+            
+            .integration-tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+            
+            .integration-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-section {
+                padding: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>CryptoHub</span>
+                </a>
+                <ul class="nav-menu">
+                    <li class="dropdown"><a href="#">Home <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="index.html">Home Page 1</a></li><li><a href="home2.html">Home Page 2</a></li></ul></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="documentation.html">Docs</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                    <button class="rtl-toggle" id="rtlToggle"><i class="fas fa-align-right"></i></button>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-content">
+        <div class="container">
+            <div class="integration-header">
+                <h1>Seamless Integrations</h1>
+                <p>Connect CryptoHub with your favorite wallets, exchanges, and tools. Our platform supports 100+ integrations to streamline your crypto portfolio management and trading experience.</p>
+            </div>
+
+            <!-- Integration Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Supported Wallets</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Exchange Integrations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Blockchain Networks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Uptime SLA</div>
+                </div>
+            </div>
+
+            <!-- Integration Tabs -->
+            <div class="integration-tabs">
+                <button class="integration-tab active" onclick="switchTab('wallets')">
+                    <i class="fas fa-wallet"></i> Wallets
+                </button>
+                <button class="integration-tab" onclick="switchTab('exchanges')">
+                    <i class="fas fa-exchange-alt"></i> Exchanges
+                </button>
+                <button class="integration-tab" onclick="switchTab('defi')">
+                    <i class="fas fa-coins"></i> DeFi Protocols
+                </button>
+                <button class="integration-tab" onclick="switchTab('api')">
+                    <i class="fas fa-code"></i> API Integration
+                </button>
+                <button class="integration-tab" onclick="switchTab('tools')">
+                    <i class="fas fa-tools"></i> Tools & Services
+                </button>
+            </div>
+
+            <!-- Wallets Tab -->
+            <div id="wallets" class="tab-content active">
+                <div class="content-section">
+                    <h2>Wallet Integrations</h2>
+                    <p>Connect your crypto wallets seamlessly to track all your assets in one place. CryptoHub supports hardware wallets, software wallets, and mobile wallets with automatic synchronization.</p>
+                </div>
+
+                <div class="integration-grid">
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fab fa-ethereum"></i></div>
+                        <h3>MetaMask</h3>
+                        <p>The most popular Ethereum wallet with support for all EVM-compatible chains.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-wallet"></i></div>
+                        <h3>WalletConnect</h3>
+                        <p>Connect over 200 mobile wallets using the WalletConnect protocol.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-shield-alt"></i></div>
+                        <h3>Ledger</h3>
+                        <p>Hardware wallet integration for maximum security with cold storage support.</p>
+                        <span class="integration-badge badge-partner">Partner</span>
+                    </div>
+
+                    
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-mobile-alt"></i></div>
+                        <h3>Trust Wallet</h3>
+                        <p>Mobile-first wallet with built-in dApp browser and staking features.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fab fa-buffer"></i></div>
+                        <h3>Phantom</h3>
+                        <p>Leading Solana wallet with support for SPL tokens and NFTs.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-fire"></i></div>
+                        <h3>Exodus</h3>
+                        <p>Multi-asset wallet with built-in exchange and portfolio tracker.</p>
+                        <span class="integration-badge badge-partner">Partner</span>
+                    </div>
+                </div>
+
+                
+            </div>
+
+            <!-- Exchanges Tab -->
+            <div id="exchanges" class="tab-content">
+                <div class="content-section">
+                    <h2>Exchange Integrations</h2>
+                    <p>Connect your exchange accounts via API to track trading activity, balances, and transaction history. All API keys are encrypted and stored securely with AES-256 encryption.</p>
+                </div>
+
+                <div class="integration-grid">
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-chart-line"></i></div>
+                        <h3>Binance</h3>
+                        <p>World's largest crypto exchange with comprehensive trading features.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-dollar-sign"></i></div>
+                        <h3>Coinbase Pro</h3>
+                        <p>Professional trading platform with advanced charting tools.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-rocket"></i></div>
+                        <h3>Kraken</h3>
+                        <p>Secure and regulated exchange with fiat on-ramp support.</p>
+                        <span class="integration-badge badge-partner">Partner</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-gem"></i></div>
+                        <h3>KuCoin</h3>
+                        <p>Diverse token selection with low trading fees and margin trading.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-certificate"></i></div>
+                        <h3>Bybit</h3>
+                        <p>Derivatives exchange specializing in perpetual contracts and futures.</p>
+                        <span class="integration-badge badge-partner">Partner</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-bullseye"></i></div>
+                        <h3>OKX</h3>
+                        <p>Multi-platform exchange with spot, margin, and derivatives trading.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-star"></i></div>
+                        <h3>Gate.io</h3>
+                        <p>Extensive altcoin selection with staking and lending services.</p>
+                        <span class="integration-badge badge-partner">Partner</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-sync-alt"></i></div>
+                        <h3>Uniswap</h3>
+                        <p>Leading decentralized exchange on Ethereum and layer-2 networks.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>API Connection Steps</h3>
+                    <ol>
+                        <li>Generate API keys from your exchange account settings</li>
+                        <li>Enable read-only permissions (we never request withdrawal rights)</li>
+                        <li>Enter your API key and secret in CryptoHub settings</li>
+                        <li>Your exchange balances will sync automatically every 60 seconds</li>
+                        <li>View comprehensive trading history and P&L reports</li>
+                    </ol>
+                    
+                    <h3>Security Features</h3>
+                    <ul class="feature-list">
+                        <li>AES-256 encryption for all API credentials</li>
+                        <li>Read-only API access - no withdrawal permissions required</li>
+                        <li>IP whitelisting support for enhanced security</li>
+                        <li>Automatic key rotation and expiration alerts</li>
+                        <li>SOC 2 Type II compliant infrastructure</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- DeFi Tab -->
+            <div id="defi" class="tab-content">
+                <div class="content-section">
+                    <h2>DeFi Protocol Integrations</h2>
+                    <p>Track your positions across decentralized finance protocols including lending, staking, yield farming, and liquidity provision. Get real-time updates on APY, rewards, and impermanent loss.</p>
+                </div>
+
+                <div class="integration-grid">
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-water"></i></div>
+                        <h3>Uniswap V3</h3>
+                        <p>Concentrated liquidity AMM with advanced position tracking and fee calculations.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-piggy-bank"></i></div>
+                        <h3>Aave</h3>
+                        <p>Monitor lending and borrowing positions with real-time health factor tracking.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-layer-group"></i></div>
+                        <h3>Compound</h3>
+                        <p>Track supplied assets, borrowed amounts, and accrued interest automatically.</p>
+                        <span class="integration-badge badge-partner">Partner</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-cubes"></i></div>
+                        <h3>Curve Finance</h3>
+                        <p>Monitor stablecoin pools, gauge weights, and veCRV voting power.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-chart-area"></i></div>
+                        <h3>Lido</h3>
+                        <p>Track staked ETH, staking rewards, and liquid staking derivatives.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-balance-scale"></i></div>
+                        <h3>Balancer</h3>
+                        <p>Monitor multi-asset pools and liquidity mining rewards across networks.</p>
+                        <span class="integration-badge badge-partner">Partner</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-network-wired"></i></div>
+                        <h3>SushiSwap</h3>
+                        <p>Track LP positions, SUSHI rewards, and xSUSHI staking returns.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>Yearn Finance</h3>
+                        <p>Monitor vault positions and automated yield optimization strategies.</p>
+                        <span class="integration-badge badge-partner">Partner</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>DeFi Analytics Features</h3>
+                    <ul class="feature-list">
+                        <li>Real-time APY tracking across all protocols</li>
+                        <li>Impermanent loss calculator for liquidity positions</li>
+                        <li>Automated reward claiming notifications</li>
+                        <li>Gas optimization suggestions for protocol interactions</li>
+                        <li>Historical performance charts and P&L analysis</li>
+                        <li>Risk assessment scores for lending positions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- API Tab -->
+            <div id="api" class="tab-content">
+                <div class="content-section">
+                    <h2>API Integration</h2>
+                    <p>Build custom applications and integrations using our comprehensive REST API and WebSocket feeds. Access real-time price data, portfolio analytics, and transaction history programmatically.</p>
+                    
+                    <h3>Getting Started</h3>
+                    <p>Generate your API key from the dashboard and start making requests. Our API supports both REST and WebSocket protocols for maximum flexibility.</p>
+                    
+                    <div class="code-block">
+<code># Authentication Example
+curl -X GET "https://api.cryptohub.com/v1/portfolio" \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json"</code>
+                    </div>
+
+                    <h3>WebSocket Real-Time Updates</h3>
+                    <div class="code-block">
+<code>// WebSocket Connection
+const ws = new WebSocket('wss://api.cryptohub.com/v1/stream');
+
+ws.onopen = () => {
+  ws.send(JSON.stringify({
+    type: 'subscribe',
+    channels: ['prices', 'portfolio'],
+    apiKey: 'YOUR_API_KEY'
+  }));
+};
+
+ws.onmessage = (event) => {
+  const data = JSON.parse(event.data);
+  console.log('Real-time update:', data);
+};</code>
+                    </div>
+
+                    <h3>Available Endpoints</h3>
+                    <ul>
+                        <li><strong>GET /v1/portfolio</strong> - Fetch complete portfolio data</li>
+                        <li><strong>GET /v1/assets</strong> - List all tracked assets</li>
+                        <li><strong>GET /v1/prices</strong> - Real-time price data for tokens</li>
+                        <li><strong>GET /v1/transactions</strong> - Transaction history with filters</li>
+                        <li><strong>GET /v1/analytics</strong> - Portfolio performance metrics</li>
+                        <li><strong>POST /v1/alerts</strong> - Create price and activity alerts</li>
+                        <li><strong>GET /v1/nft/collection/:id</strong> - NFT collection analytics</li>
+                        <li><strong>GET /v1/defi/positions</strong> - DeFi protocol positions</li>
+                    </ul>
+
+                    <h3>Rate Limits</h3>
+                    <ul class="feature-list">
+                        <li>Free Tier: 100 requests per minute</li>
+                        <li>Pro Tier: 1,000 requests per minute</li>
+                        <li>Enterprise: Custom rate limits available</li>
+                        <li>WebSocket: Unlimited connections with Pro/Enterprise</li>
+                    </ul>
+
+                    <h3>SDK Libraries</h3>
+                    <p>We provide official SDKs for popular programming languages:</p>
+                    <ul class="feature-list">
+                        <li>JavaScript/TypeScript - npm install @cryptohub/sdk</li>
+                        <li>Python - pip install cryptohub-python</li>
+                        <li>Go - go get github.com/cryptohub/go-sdk</li>
+                        <li>Ruby - gem install cryptohub-ruby</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tools Tab -->
+            <div id="tools" class="tab-content">
+                <div class="content-section">
+                    <h2>Third-Party Tools & Services</h2>
+                    <p>Extend CryptoHub's functionality with integrations for tax reporting, portfolio management, trading bots, and data analytics platforms.</p>
+                </div>
+
+                <div class="integration-grid">
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-file-invoice-dollar"></i></div>
+                        <h3>CoinTracker</h3>
+                        <p>Automated crypto tax reporting and portfolio tracking integration.</p>
+                        <span class="integration-badge badge-partner">Partner</span>
+                    </div>
+
+                    
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-chart-pie"></i></div>
+                        <h3>TradingView</h3>
+                        <p>Advanced charting and technical analysis with real-time data integration.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-bell"></i></div>
+                        <h3>Telegram Bot</h3>
+                        <p>Receive instant notifications and portfolio updates via Telegram.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fab fa-discord"></i></div>
+                        <h3>Discord Bot</h3>
+                        <p>Community alerts, price notifications, and portfolio commands in Discord.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-table"></i></div>
+                        <h3>Google Sheets</h3>
+                        <p>Export portfolio data directly to Google Sheets with auto-refresh.</p>
+                        <span class="integration-badge badge-official">Official</span>
+                    </div>
+
+                    <div class="integration-card">
+                        <div class="integration-icon"><i class="fas fa-database"></i></div>
+                        <h3>Zapier</h3>
+                        <p>Connect CryptoHub with 5,000+ apps for workflow automation.</p>
+                        <span class="integration-badge badge-coming">Coming Soon</span>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>Notification Integrations</h3>
+                    <ul class="feature-list">
+                        <li>Email alerts with customizable templates</li>
+                        <li>SMS notifications for critical price movements</li>
+                        <li>Webhook support for custom integrations</li>
+                        <li>Slack channel notifications for team portfolios</li>
+                        <li>Push notifications via mobile app</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta-section">
+                <h2>Ready to Integrate?</h2>
+                <p>Start connecting your wallets, exchanges, and favorite tools today. Get started in minutes with our simple setup process.</p>
+                <div class="cta-buttons">
+                    <a href="signup.html" class="cta-button primary">Get Started Free</a>
+                    <a href="documentation.html" class="cta-button secondary">View Documentation</a>
+                    <a href="api-docs.html" class="cta-button secondary">API Reference</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column"><a href="index.html" class="footer-logo"><i class="fas fa-cube"></i><span>CryptoHub</span></a><p>Your trusted source for cryptocurrency and NFT news, analytics, and portfolio management.</p><div class="social-links"><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-telegram"></i></a><a href="#"><i class="fab fa-discord"></i></a></div></div>
+                <div class="footer-column"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="integration.html">Integration</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="status.html">Status</a></li></ul></div>
+                <div class="footer-column"><h4>Resources</h4><ul><li><a href="documentation.html">Documentation</a></li><li><a href="api-docs.html">API Docs</a></li><li><a href="support.html">Support</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="404.html">404 Page</a></li></ul></div>
+                <div class="footer-column"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="cookies.html">Cookie Policy</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="compliance.html">Compliance</a></li><li><a href="security.html">Security</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ASR CryptoHub. All rights reserved.</p>
+                <p>Powered by ASR</p>
+                
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function switchTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.integration-tab');
+            tabs.forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+
+            // Add active class to clicked tab
+            event.target.closest('.integration-tab').classList.add('active');
+        }
+    </script>
+</body>
+</html>

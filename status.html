@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Status - CryptoHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .status-container {
+            padding: 3rem 0;
+            background: var(--bg-secondary);
+            min-height: 100vh;
+        }
+        
+        .status-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .status-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        
+        .status-header p {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+        }
+        
+        /* Overall Status Banner */
+        .overall-status {
+            background: var(--primary-color); 0%, #059669 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .overall-status.degraded {
+            background: var(--primary-color);
+        }
+        
+        .overall-status.down {
+            background: var(--primary-color); 0%, #dc2626 100%);
+        }
+        
+        .overall-status h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+        
+        .overall-status p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+        
+        .status-icon {
+            font-size: 2.5rem;
+        }
+        
+        /* Service Status Cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .service-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .service-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .service-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .service-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: var(--bg-secondary);
+            color: var(--primary-color);
+        }
+        
+        .service-details h3 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .service-details span {
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+        }
+        
+        .status-badge {
+            padding: 0.375rem 0.875rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-badge.operational {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-color);
+        }
+        
+        .status-badge.degraded {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+        
+        .status-badge.down {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger-color);
+        }
+        
+        .service-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .metric {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .metric label {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+            margin-bottom: 0.25rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .metric value {
+            font-size: 1.125rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+        
+        /* Uptime Chart */
+        .uptime-section {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .uptime-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+        
+        .uptime-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .uptime-percentage {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        
+        .uptime-grid {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .uptime-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            min-width: 150px;
+        }
+        
+        .uptime-bars {
+            display: flex;
+            gap: 2px;
+            height: 32px;
+        }
+        
+        .uptime-bar {
+            flex: 1;
+            background: var(--accent-color);
+            border-radius: 2px;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .uptime-bar.degraded {
+            background: #f59e0b;
+        }
+        
+        .uptime-bar.down {
+            background: var(--danger-color);
+        }
+        
+        .uptime-bar:hover {
+            opacity: 0.8;
+            transform: scaleY(1.1);
+        }
+        
+        .uptime-days {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            padding-left: 150px;
+        }
+        
+        .uptime-day {
+            font-size: 0.75rem;
+            color: var(--text-tertiary);
+        }
+        
+        /* Incident History */
+        .incident-section {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .incident-section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .incident-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .incident-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border-color);
+        }
+        
+        .incident-item {
+            position: relative;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+        
+        .incident-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .incident-item::before {
+            content: '';
+            position: absolute;
+            left: -2.375rem;
+            top: 0.25rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            border: 3px solid var(--bg-primary);
+            box-shadow: 0 0 0 2px var(--border-color);
+        }
+        
+        .incident-item.resolved::before {
+            background: var(--accent-color);
+        }
+        
+        .incident-item.investigating::before {
+            background: #f59e0b;
+        }
+        
+        .incident-item.critical::before {
+            background: var(--danger-color);
+        }
+        
+        .incident-date {
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .incident-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .incident-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 0.75rem;
+        }
+        
+        .incident-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.375rem 0.875rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .incident-status.resolved {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-color);
+        }
+        
+        .incident-status.investigating {
+            background: rgba(245, 158, 11, 0.1);
+            color: #f59e0b;
+        }
+        
+        /* Performance Metrics */
+        .metrics-section {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .metrics-section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .metric-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+        }
+        
+        .metric-card h4 {
+            font-size: 0.875rem;
+            color: var(--text-tertiary);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .metric-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Subscribe Section */
+        .subscribe-section {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .subscribe-section h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .subscribe-section p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .subscribe-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .subscribe-input {
+            flex: 1;
+            padding: 0.875rem 1.25rem;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            font-size: 0.9375rem;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+        
+        .subscribe-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .subscribe-btn {
+            padding: 0.875rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .subscribe-btn:hover {
+            background: #2563eb;
+        }
+        
+        @media (max-width: 768px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .uptime-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .uptime-label {
+                margin-bottom: 0.5rem;
+            }
+            
+            .uptime-days {
+                padding-left: 0;
+            }
+            
+            .subscribe-form {
+                flex-direction: column;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>CryptoHub</span>
+                </a>
+                <ul class="nav-menu">
+                    <li class="dropdown">
+                        <a href="#">Home <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home Page 1</a></li>
+                            <li><a href="home2.html">Home Page 2</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="documentation.html">Docs</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                    <button class="rtl-toggle" id="rtlToggle"><i class="fas fa-align-right"></i></button>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="status-container">
+        <div class="container">
+            <!-- Header -->
+            <div class="status-header">
+                <h1>System Status</h1>
+                <p>Real-time status and uptime monitoring for all CryptoHub services</p>
+            </div>
+
+            <!-- Overall Status -->
+            <div class="overall-status operational">
+                <h2>
+                    <i class="fas fa-check-circle status-icon"></i>
+                    All Systems Operational
+                </h2>
+                <p>All services are running smoothly with no reported issues</p>
+            </div>
+
+            <!-- Service Status Cards -->
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-info">
+                            <div class="service-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="service-details">
+                                <h3>API Services</h3>
+                                <span>Core API & Data Feeds</span>
+                            </div>
+                        </div>
+                        <span class="status-badge operational">Operational</span>
+                    </div>
+                    <div class="service-metrics">
+                        <div class="metric">
+                            <label>Uptime</label>
+                            <value>99.98%</value>
+                        </div>
+                        <div class="metric">
+                            <label>Response Time</label>
+                            <value>142ms</value>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-info">
+                            <div class="service-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="service-details">
+                                <h3>Web Application</h3>
+                                <span>Main Platform & Dashboard</span>
+                            </div>
+                        </div>
+                        <span class="status-badge operational">Operational</span>
+                    </div>
+                    <div class="service-metrics">
+                        <div class="metric">
+                            <label>Uptime</label>
+                            <value>99.99%</value>
+                        </div>
+                        <div class="metric">
+                            <label>Load Time</label>
+                            <value>1.2s</value>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-info">
+                            <div class="service-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="service-details">
+                                <h3>Database</h3>
+                                <span>Data Storage & Retrieval</span>
+                            </div>
+                        </div>
+                        <span class="status-badge operational">Operational</span>
+                    </div>
+                    <div class="service-metrics">
+                        <div class="metric">
+                            <label>Uptime</label>
+                            <value>99.97%</value>
+                        </div>
+                        <div class="metric">
+                            <label>Query Time</label>
+                            <value>45ms</value>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-info">
+                            <div class="service-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="service-details">
+                                <h3>Market Data</h3>
+                                <span>Real-Time Price Feeds</span>
+                            </div>
+                        </div>
+                        <span class="status-badge operational">Operational</span>
+                    </div>
+                    <div class="service-metrics">
+                        <div class="metric">
+                            <label>Uptime</label>
+                            <value>99.96%</value>
+                        </div>
+                        <div class="metric">
+                            <label>Update Rate</label>
+                            <value>1s</value>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-info">
+                            <div class="service-icon">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <div class="service-details">
+                                <h3>Notifications</h3>
+                                <span>Alerts & Messaging</span>
+                            </div>
+                        </div>
+                        <span class="status-badge operational">Operational</span>
+                    </div>
+                    <div class="service-metrics">
+                        <div class="metric">
+                            <label>Uptime</label>
+                            <value>99.95%</value>
+                        </div>
+                        <div class="metric">
+                            <label>Delivery Time</label>
+                            <value>3s</value>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-header">
+                        <div class="service-info">
+                            <div class="service-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="service-details">
+                                <h3>Mobile Apps</h3>
+                                <span>iOS & Android</span>
+                            </div>
+                        </div>
+                        <span class="status-badge operational">Operational</span>
+                    </div>
+                    <div class="service-metrics">
+                        <div class="metric">
+                            <label>Uptime</label>
+                            <value>99.98%</value>
+                        </div>
+                        <div class="metric">
+                            <label>Sync Time</label>
+                            <value>2.1s</value>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 90-Day Uptime -->
+            <div class="uptime-section">
+                <div class="uptime-header">
+                    <h2>90-Day Uptime History</h2>
+                    <div class="uptime-percentage">99.98%</div>
+                </div>
+                <div class="uptime-grid">
+                    <div class="uptime-label">API Services</div>
+                    <div class="uptime-bars">
+                        <div class="uptime-bar" title="Day 1: 100%"></div>
+                        <div class="uptime-bar" title="Day 2: 100%"></div>
+                        <div class="uptime-bar" title="Day 3: 100%"></div>
+                        <div class="uptime-bar" title="Day 4: 100%"></div>
+                        <div class="uptime-bar" title="Day 5: 100%"></div>
+                        <div class="uptime-bar" title="Day 6: 100%"></div>
+                        <div class="uptime-bar" title="Day 7: 100%"></div>
+                        <div class="uptime-bar" title="Day 8: 100%"></div>
+                        <div class="uptime-bar" title="Day 9: 100%"></div>
+                        <div class="uptime-bar" title="Day 10: 100%"></div>
+                        <div class="uptime-bar degraded" title="Day 11: 99.2%"></div>
+                        <div class="uptime-bar" title="Day 12: 100%"></div>
+                        <div class="uptime-bar" title="Day 13: 100%"></div>
+                        <div class="uptime-bar" title="Day 14: 100%"></div>
+                        <div class="uptime-bar" title="Day 15: 100%"></div>
+                        <div class="uptime-bar" title="Day 16: 100%"></div>
+                        <div class="uptime-bar" title="Day 17: 100%"></div>
+                        <div class="uptime-bar" title="Day 18: 100%"></div>
+                        <div class="uptime-bar" title="Day 19: 100%"></div>
+                        <div class="uptime-bar" title="Day 20: 100%"></div>
+                        <div class="uptime-bar" title="Day 21: 100%"></div>
+                        <div class="uptime-bar" title="Day 22: 100%"></div>
+                        <div class="uptime-bar" title="Day 23: 100%"></div>
+                        <div class="uptime-bar" title="Day 24: 100%"></div>
+                        <div class="uptime-bar" title="Day 25: 100%"></div>
+                        <div class="uptime-bar" title="Day 26: 100%"></div>
+                        <div class="uptime-bar" title="Day 27: 100%"></div>
+                        <div class="uptime-bar" title="Day 28: 100%"></div>
+                        <div class="uptime-bar" title="Day 29: 100%"></div>
+                        <div class="uptime-bar" title="Day 30: 100%"></div>
+                    </div>
+                </div>
+                <div class="uptime-grid" style="margin-top: 1rem;">
+                    <div class="uptime-label">Web Application</div>
+                    <div class="uptime-bars">
+                        <div class="uptime-bar" title="Day 1: 100%"></div>
+                        <div class="uptime-bar" title="Day 2: 100%"></div>
+                        <div class="uptime-bar" title="Day 3: 100%"></div>
+                        <div class="uptime-bar" title="Day 4: 100%"></div>
+                        <div class="uptime-bar" title="Day 5: 100%"></div>
+                        <div class="uptime-bar" title="Day 6: 100%"></div>
+                        <div class="uptime-bar" title="Day 7: 100%"></div>
+                        <div class="uptime-bar" title="Day 8: 100%"></div>
+                        <div class="uptime-bar" title="Day 9: 100%"></div>
+                        <div class="uptime-bar" title="Day 10: 100%"></div>
+                        <div class="uptime-bar" title="Day 11: 100%"></div>
+                        <div class="uptime-bar" title="Day 12: 100%"></div>
+                        <div class="uptime-bar" title="Day 13: 100%"></div>
+                        <div class="uptime-bar" title="Day 14: 100%"></div>
+                        <div class="uptime-bar" title="Day 15: 100%"></div>
+                        <div class="uptime-bar" title="Day 16: 100%"></div>
+                        <div class="uptime-bar" title="Day 17: 100%"></div>
+                        <div class="uptime-bar" title="Day 18: 100%"></div>
+                        <div class="uptime-bar" title="Day 19: 100%"></div>
+                        <div class="uptime-bar" title="Day 20: 100%"></div>
+                        <div class="uptime-bar" title="Day 21: 100%"></div>
+                        <div class="uptime-bar" title="Day 22: 100%"></div>
+                        <div class="uptime-bar" title="Day 23: 100%"></div>
+                        <div class="uptime-bar" title="Day 24: 100%"></div>
+                        <div class="uptime-bar" title="Day 25: 100%"></div>
+                        <div class="uptime-bar" title="Day 26: 100%"></div>
+                        <div class="uptime-bar" title="Day 27: 100%"></div>
+                        <div class="uptime-bar" title="Day 28: 100%"></div>
+                        <div class="uptime-bar" title="Day 29: 100%"></div>
+                        <div class="uptime-bar" title="Day 30: 100%"></div>
+                    </div>
+                </div>
+                <div class="uptime-grid" style="margin-top: 1rem;">
+                    <div class="uptime-label">Market Data</div>
+                    <div class="uptime-bars">
+                        <div class="uptime-bar" title="Day 1: 100%"></div>
+                        <div class="uptime-bar" title="Day 2: 100%"></div>
+                        <div class="uptime-bar" title="Day 3: 100%"></div>
+                        <div class="uptime-bar" title="Day 4: 100%"></div>
+                        <div class="uptime-bar" title="Day 5: 100%"></div>
+                        <div class="uptime-bar" title="Day 6: 100%"></div>
+                        <div class="uptime-bar" title="Day 7: 100%"></div>
+                        <div class="uptime-bar" title="Day 8: 100%"></div>
+                        <div class="uptime-bar" title="Day 9: 100%"></div>
+                        <div class="uptime-bar" title="Day 10: 100%"></div>
+                        <div class="uptime-bar" title="Day 11: 100%"></div>
+                        <div class="uptime-bar" title="Day 12: 100%"></div>
+                        <div class="uptime-bar" title="Day 13: 100%"></div>
+                        <div class="uptime-bar" title="Day 14: 100%"></div>
+                        <div class="uptime-bar" title="Day 15: 100%"></div>
+                        <div class="uptime-bar" title="Day 16: 100%"></div>
+                        <div class="uptime-bar" title="Day 17: 100%"></div>
+                        <div class="uptime-bar" title="Day 18: 100%"></div>
+                        <div class="uptime-bar degraded" title="Day 19: 98.5%"></div>
+                        <div class="uptime-bar" title="Day 20: 100%"></div>
+                        <div class="uptime-bar" title="Day 21: 100%"></div>
+                        <div class="uptime-bar" title="Day 22: 100%"></div>
+                        <div class="uptime-bar" title="Day 23: 100%"></div>
+                        <div class="uptime-bar" title="Day 24: 100%"></div>
+                        <div class="uptime-bar" title="Day 25: 100%"></div>
+                        <div class="uptime-bar" title="Day 26: 100%"></div>
+                        <div class="uptime-bar" title="Day 27: 100%"></div>
+                        <div class="uptime-bar" title="Day 28: 100%"></div>
+                        <div class="uptime-bar" title="Day 29: 100%"></div>
+                        <div class="uptime-bar" title="Day 30: 100%"></div>
+                    </div>
+                </div>
+                <div class="uptime-days">
+                    <span class="uptime-day">90 days ago</span>
+                    <span class="uptime-day">60 days ago</span>
+                    <span class="uptime-day">30 days ago</span>
+                    <span class="uptime-day">Today</span>
+                </div>
+            </div>
+
+            <!-- Performance Metrics -->
+            <div class="metrics-section">
+                <h2>Performance Metrics</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h4>Average Response Time</h4>
+                        <div class="metric-value">142ms</div>
+                        <div class="metric-label">Last 30 days</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Total Requests</h4>
+                        <div class="metric-value">2.4B</div>
+                        <div class="metric-label">Last 30 days</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Error Rate</h4>
+                        <div class="metric-value">0.02%</div>
+                        <div class="metric-label">Last 30 days</div>
+                    </div>
+                    <div class="metric-card">
+                        <h4>Peak Throughput</h4>
+                        <div class="metric-value">45K</div>
+                        <div class="metric-label">Requests per second</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Incident History -->
+            <div class="incident-section">
+                <h2>Incident History</h2>
+                <div class="incident-timeline">
+                    <div class="incident-item resolved">
+                        <div class="incident-date">February 11, 2026 - 14:23 UTC</div>
+                        <div class="incident-title">API Performance Degradation</div>
+                        <div class="incident-description">
+                            We experienced increased response times on our API services due to a database query optimization issue. 
+                            The issue was identified and resolved within 45 minutes. All services are now operating normally.
+                        </div>
+                        <span class="incident-status resolved">
+                            <i class="fas fa-check-circle"></i> Resolved
+                        </span>
+                    </div>
+
+                    <div class="incident-item resolved">
+                        <div class="incident-date">February 5, 2026 - 09:15 UTC</div>
+                        <div class="incident-title">Market Data Feed Intermittent Issues</div>
+                        <div class="incident-description">
+                            Brief intermittent connectivity issues with our market data provider caused delayed price updates for approximately 
+                            20 minutes. The connection was re-established and all data has been backfilled.
+                        </div>
+                        <span class="incident-status resolved">
+                            <i class="fas fa-check-circle"></i> Resolved
+                        </span>
+                    </div>
+
+                    <div class="incident-item resolved">
+                        <div class="incident-date">January 28, 2026 - 16:45 UTC</div>
+                        <div class="incident-title">Scheduled Maintenance</div>
+                        <div class="incident-description">
+                            Scheduled database maintenance was performed to improve query performance and optimize storage. 
+                            The maintenance window lasted 2 hours as planned, with minimal service disruption.
+                        </div>
+                        <span class="incident-status resolved">
+                            <i class="fas fa-check-circle"></i> Completed
+                        </span>
+                    </div>
+
+                    <div class="incident-item resolved">
+                        <div class="incident-date">January 15, 2026 - 11:30 UTC</div>
+                        <div class="incident-title">Notification Delivery Delays</div>
+                        <div class="incident-description">
+                            Email and push notification delivery was delayed by 5-10 minutes due to increased load on our messaging queue. 
+                            Additional resources were provisioned and all delayed notifications were delivered.
+                        </div>
+                        <span class="incident-status resolved">
+                            <i class="fas fa-check-circle"></i> Resolved
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subscribe to Updates -->
+            <div class="subscribe-section">
+                <h2>Subscribe to Status Updates</h2>
+                <p>Get notified via email when system status changes or incidents occur</p>
+                <div class="subscribe-form">
+                    <input type="email" class="subscribe-input" placeholder="Enter your email address">
+                    <button class="subscribe-btn">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <a href="index.html" class="footer-logo"><i class="fas fa-cube"></i><span>CryptoHub</span></a>
+                    <p>Your trusted source for cryptocurrency and NFT news, analytics, and portfolio management.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="integration.html">Integration</a></li>
+                        <li><a href="changelog.html">Changelog</a></li>
+                        <li><a href="status.html">Status</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="documentation.html">Documentation</a></li>
+                        <li><a href="api-docs.html">API Docs</a></li>
+                        <li><a href="support.html">Support</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="404.html">404 Page</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="cookies.html">Cookie Policy</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="compliance.html">Compliance</a></li>
+                        <li><a href="security.html">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ASR CryptoHub. All rights reserved.</p>
+                <p>Powered by ASR</p>
+                
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

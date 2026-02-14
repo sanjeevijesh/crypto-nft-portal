@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - CryptoHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-content {
+            padding: 4rem 0;
+            min-height: 60vh;
+        }
+        
+        .faq-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .faq-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .faq-header p {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+        
+        .faq-search {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .faq-search input {
+            width: 100%;
+            padding: 1rem 3rem 1rem 1.5rem;
+            border: 2px solid var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            font-size: 1rem;
+            background: var(--bg-secondary);
+            transition: all 0.3s ease;
+        }
+        
+        .faq-search input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .faq-search i {
+            position: absolute;
+            right: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.2rem;
+            opacity: 0.5;
+        }
+        
+        .faq-categories {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+        }
+        
+        .category-btn {
+            padding: 0.8rem 1.5rem;
+            background: var(--bg-secondary);
+            border: 2px solid transparent;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .category-btn:hover,
+        .category-btn.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+        }
+        
+        .category-btn i {
+            color: var(--primary-color);
+        }
+        
+        .faq-section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .section-title i {
+            font-size: 1.5rem;
+        }
+        
+        .faq-item {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .faq-item:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .faq-question i {
+            color: var(--primary-color);
+            transition: transform 0.3s ease;
+            font-size: 1.2rem;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            opacity: 0.85;
+            line-height: 1.8;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 1000px;
+            margin-top: 1rem;
+        }
+        
+        .faq-answer ul {
+            margin: 1rem 0 1rem 2rem;
+        }
+        
+        .faq-answer li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .faq-answer strong {
+            color: var(--primary-color);
+        }
+        
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+        
+        .stat-box {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            opacity: 0.8;
+            font-size: 0.95rem;
+        }
+        
+        .help-section {
+            background: var(--primary-color);
+            padding: 3rem;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            color: white;
+            margin-top: 3rem;
+        }
+        
+        .help-section h2 {
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .help-section p {
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+        
+        .help-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .help-btn {
+            padding: 0.8rem 2rem;
+            border: 2px solid white;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .help-btn.primary {
+            background: white;
+            color: #667eea;
+        }
+        
+        .help-btn.secondary {
+            background: transparent;
+            color: white;
+        }
+        
+        .help-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .popular-questions {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: var(--radius-lg);
+            margin-bottom: 2rem;
+        }
+        
+        .popular-questions h3 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+        
+        .popular-list {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .popular-list li {
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .popular-list li:hover {
+            background: rgba(102, 126, 234, 0.15);
+            transform: translateX(5px);
+        }
+        
+        .popular-list li i {
+            color: var(--primary-color);
+        }
+        
+        @media (max-width: 768px) {
+            .faq-header h1 {
+                font-size: 2rem;
+            }
+            
+            .faq-categories {
+                flex-direction: column;
+            }
+            
+            .category-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .help-section {
+                padding: 2rem;
+            }
+            
+            .help-buttons {
+                flex-direction: column;
+            }
+            
+            .stats-section {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>CryptoHub</span>
+                </a>
+                <ul class="nav-menu">
+                    <li class="dropdown"><a href="#">Home <i class="fas fa-chevron-down"></i></a><ul class="dropdown-menu"><li><a href="index.html">Home Page 1</a></li><li><a href="home2.html">Home Page 2</a></li></ul></li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="documentation.html">Docs</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                    <button class="rtl-toggle" id="rtlToggle"><i class="fas fa-align-right"></i></button>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-content">
+        <div class="container">
+            <div class="faq-header">
+                <h1>Frequently Asked Questions</h1>
+                <p>Find answers to common questions about CryptoHub, from getting started to advanced features. Can't find what you're looking for? Contact our support team.</p>
+                
+                <div class="faq-search">
+                    <input type="text" placeholder="Search for answers...">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="stats-section">
+                <div class="stat-box">
+                    <div class="stat-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">FAQ Articles</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number">10K+</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Support Available</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-number">4.8/5</div>
+                    <div class="stat-label">User Rating</div>
+                </div>
+            </div>
+
+            <!-- Popular Questions -->
+            <div class="popular-questions">
+                <h3><i class="fas fa-fire"></i> Most Popular Questions</h3>
+                <ul class="popular-list">
+                    <li><i class="fas fa-chevron-right"></i> How do I connect my wallet to CryptoHub?</li>
+                    <li><i class="fas fa-chevron-right"></i> Is CryptoHub free to use?</li>
+                    <li><i class="fas fa-chevron-right"></i> How secure is my data on CryptoHub?</li>
+                    <li><i class="fas fa-chevron-right"></i> Can I export my transaction history for taxes?</li>
+                    <li><i class="fas fa-chevron-right"></i> Which blockchain networks are supported?</li>
+                </ul>
+            </div>
+
+            <!-- Category Filters -->
+            
+
+            <!-- Getting Started Section -->
+            <div class="faq-section">
+                <h2 class="section-title">
+                    <i class="fas fa-rocket"></i>
+                    Getting Started
+                </h2>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>What is CryptoHub and what does it do?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        CryptoHub is a comprehensive cryptocurrency and NFT portfolio management platform that helps you track, analyze, and manage your digital assets across multiple blockchains. Our platform offers real-time price tracking, portfolio analytics, DeFi protocol integration, NFT collection monitoring, and advanced features like tax reporting, price alerts, and API access.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>How do I create an account on CryptoHub?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Creating an account is simple:
+                        <ul>
+                            <li>Click the "Sign Up" button in the top right corner</li>
+                            <li>Enter your email address and create a secure password</li>
+                            <li>Verify your email address through the confirmation link sent to your inbox</li>
+                            <li>Complete your profile setup and you're ready to start tracking your portfolio</li>
+                        </ul>
+                        You can also sign up using Google or social media accounts for faster registration.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Is CryptoHub free to use?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! CryptoHub offers a <strong>free tier</strong> that includes:
+                        <ul>
+                            <li>Basic portfolio tracking for up to 3 wallets</li>
+                            <li>Real-time price updates</li>
+                            <li>Support for major cryptocurrencies and tokens</li>
+                            <li>Basic charts and analytics</li>
+                        </ul>
+                        For advanced features like unlimited wallets, API access, tax reports, DeFi tracking, and priority support, you can upgrade to our Pro ($9.99/month) or Enterprise (custom pricing) plans.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Do I need to download any software?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        No! CryptoHub is a web-based platform accessible directly through your browser at cryptohub.com. However, we also offer native mobile apps for iOS and Android that you can download from the App Store and Google Play for on-the-go portfolio management. The web version and mobile apps sync seamlessly, so your data is always up to date across all devices.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wallets & Accounts Section -->
+            <div class="faq-section">
+                <h2 class="section-title">
+                    <i class="fas fa-wallet"></i>
+                    Wallets & Accounts
+                </h2>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>How do I connect my crypto wallet to CryptoHub?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Connecting your wallet is easy:
+                        <ul>
+                            <li>Go to your dashboard and click "Connect Wallet"</li>
+                            <li>Select your wallet provider (MetaMask, WalletConnect, Coinbase Wallet, etc.)</li>
+                            <li>Approve the connection request in your wallet (read-only access only)</li>
+                            <li>Your portfolio will automatically sync within seconds</li>
+                        </ul>
+                        <strong>Important:</strong> We only request read-only access to view your balances and transactions. We never have access to your private keys or ability to move your funds.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Which wallets are supported?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        CryptoHub supports 150+ wallets including:
+                        <ul>
+                            <li><strong>Browser Extensions:</strong> MetaMask, Coinbase Wallet, Brave Wallet, Rainbow</li>
+                            <li><strong>Mobile Wallets:</strong> Trust Wallet, Argent, Phantom, Exodus</li>
+                            <li><strong>Hardware Wallets:</strong> Ledger, Trezor, GridPlus</li>
+                            <li><strong>Multi-Chain:</strong> WalletConnect (200+ compatible wallets)</li>
+                        </ul>
+                        We're constantly adding support for new wallets based on user requests.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Can I connect multiple wallets?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! You can connect multiple wallets to track your entire portfolio in one place. Free users can connect up to 3 wallets, Pro users get unlimited wallet connections, and Enterprise users get unlimited with advanced features like wallet grouping and consolidated reporting.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>How do I disconnect a wallet?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        To disconnect a wallet, go to Settings → Connected Wallets, find the wallet you want to remove, and click "Disconnect". Your historical data will be preserved, but we'll stop syncing new transactions from that wallet. You can reconnect it anytime.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Can I add exchange accounts?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Absolutely! Connect your exchange accounts via API to track balances and trading history from Binance, Coinbase Pro, Kraken, KuCoin, and 50+ other exchanges. We only require <strong>read-only API keys</strong> - never keys with withdrawal permissions. Your API credentials are encrypted with AES-256 and stored securely.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Portfolio Tracking Section -->
+            <div class="faq-section">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-line"></i>
+                    Portfolio Tracking
+                </h2>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Which blockchain networks are supported?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        CryptoHub supports 15+ major blockchain networks:
+                        <ul>
+                            <li>Ethereum (ETH) and all ERC-20 tokens</li>
+                            <li>Bitcoin (BTC)</li>
+                            <li>Polygon (MATIC)</li>
+                            <li>Arbitrum, Optimism, Base (Layer-2s)</li>
+                            <li>BNB Chain (BNB)</li>
+                            <li>Solana (SOL)</li>
+                            <li>Avalanche (AVAX)</li>
+                            <li>Fantom (FTM)</li>
+                            <li>And more being added regularly</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>How often is my portfolio data updated?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Your portfolio data is updated in real-time:
+                        <ul>
+                            <li><strong>Price Updates:</strong> Real-time via WebSocket connections</li>
+                            <li><strong>Wallet Balances:</strong> Every 10 seconds for connected wallets</li>
+                            <li><strong>Exchange Balances:</strong> Every 60 seconds via API sync</li>
+                            <li><strong>Transaction History:</strong> Automatic detection within 30 seconds of confirmation</li>
+                        </ul>
+                        You can also manually refresh at any time by clicking the refresh button in your dashboard.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Can I track NFTs?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! CryptoHub automatically detects and displays all NFTs in your connected wallets. We provide:
+                        <ul>
+                            <li>Real-time floor price tracking</li>
+                            <li>Rarity scores and rankings</li>
+                            <li>Collection analytics and volume data</li>
+                            <li>Historical sales data</li>
+                            <li>Integration with OpenSea, Blur, and other marketplaces</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>How do I add custom tokens?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        If a token isn't automatically detected, you can add it manually:
+                        <ul>
+                            <li>Go to Settings → Custom Tokens</li>
+                            <li>Enter the token contract address</li>
+                            <li>We'll automatically fetch the token name, symbol, and decimals</li>
+                            <li>Add the quantity you hold, and it will appear in your portfolio</li>
+                        </ul>
+                        Custom tokens are synced across all your devices.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Can I track DeFi positions?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! Pro and Enterprise users can track DeFi positions across 20+ protocols including Uniswap, Aave, Compound, Curve, Lido, and more. We automatically detect:
+                        <ul>
+                            <li>Liquidity pool positions and rewards</li>
+                            <li>Lending and borrowing positions</li>
+                            <li>Staking rewards</li>
+                            <li>Yield farming positions</li>
+                            <li>Impermanent loss calculations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security & Privacy Section -->
+            <div class="faq-section">
+                <h2 class="section-title">
+                    <i class="fas fa-shield-alt"></i>
+                    Security & Privacy
+                </h2>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Is my data secure on CryptoHub?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Security is our top priority. We implement multiple layers of protection:
+                        <ul>
+                            <li><strong>Encryption:</strong> AES-256 encryption for all sensitive data</li>
+                            <li><strong>Read-Only Access:</strong> We never request private keys or withdrawal permissions</li>
+                            <li><strong>SOC 2 Type II:</strong> Certified compliance for data security</li>
+                            <li><strong>2FA:</strong> Two-factor authentication with hardware key support</li>
+                            <li><strong>Regular Audits:</strong> Third-party security audits every quarter</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Do you store my private keys?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <strong>No, never.</strong> CryptoHub is a portfolio tracking platform, not a custodial wallet. We only connect to your existing wallets with read-only permissions to view balances and transactions. Your private keys remain securely in your control at all times. We cannot and will never have access to move your funds.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>How do I enable two-factor authentication?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        To enable 2FA:
+                        <ul>
+                            <li>Go to Settings → Security</li>
+                            <li>Click "Enable Two-Factor Authentication"</li>
+                            <li>Scan the QR code with Google Authenticator or Authy</li>
+                            <li>Enter the 6-digit code to confirm</li>
+                            <li>Save your backup codes in a secure location</li>
+                        </ul>
+                        We also support hardware keys (YubiKey, Google Titan) for enhanced security.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>What data do you collect?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We collect only the data necessary to provide our services:
+                        <ul>
+                            <li>Wallet addresses you connect (public blockchain data)</li>
+                            <li>Transaction history from connected wallets</li>
+                            <li>Email address for account management</li>
+                            <li>Usage analytics to improve our platform</li>
+                        </ul>
+                        We never sell your data to third parties. Read our full <a href="privacy.html" style="color: var(--primary-color);">Privacy Policy</a> for details.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Billing & Plans Section -->
+            <div class="faq-section">
+                <h2 class="section-title">
+                    <i class="fas fa-credit-card"></i>
+                    Billing & Plans
+                </h2>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>What's the difference between Free, Pro, and Enterprise plans?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <strong>Free Plan:</strong> Up to 3 wallets, basic tracking, standard support<br>
+                        <strong>Pro Plan ($9.99/month):</strong> Unlimited wallets, API access, tax reports, DeFi tracking, NFT analytics, priority support, advanced charts<br>
+                        <strong>Enterprise Plan (Custom):</strong> All Pro features + dedicated account manager, custom integrations, team collaboration, white-label options, SLA guarantees<br><br>
+                        View full comparison at <a href="pricing.html" style="color: var(--primary-color);">Pricing Page</a>
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>How do I upgrade my plan?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Go to Settings → Subscription, select your desired plan, and complete the payment process. Your upgrade takes effect immediately, and you'll only be charged for the remaining days in the current billing cycle.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Can I cancel my subscription anytime?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! You can cancel anytime from Settings → Subscription. There are no cancellation fees or penalties. You'll retain access to Pro/Enterprise features until the end of your current billing period, then automatically downgrade to the Free plan. Your data and portfolio history remain safe and accessible.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>What payment methods do you accept?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We accept:
+                        <ul>
+                            <li>Credit/Debit cards (Visa, Mastercard, Amex)</li>
+                            <li>PayPal</li>
+                            <li>Cryptocurrency payments (BTC, ETH, USDC)</li>
+                            <li>Wire transfer for Enterprise customers</li>
+                        </ul>
+                        All payments are processed securely through Stripe.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Do you offer refunds?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We offer a 30-day money-back guarantee for first-time Pro subscribers. If you're not satisfied within the first 30 days, contact support@cryptohub.com for a full refund. After 30 days, subscriptions are non-refundable, but you can cancel anytime to stop future charges.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Technical & Other Section -->
+            <div class="faq-section">
+                <h2 class="section-title">
+                    <i class="fas fa-cog"></i>
+                    Technical & Other
+                </h2>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Can I export my transaction history for taxes?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! Pro and Enterprise users can export comprehensive transaction reports in CSV, PDF, and Excel formats. We also integrate with popular crypto tax software like CoinTracker and Koinly for automated tax calculations. Export options are available in Settings → Tax Reports.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Is there an API available?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! Pro and Enterprise users get access to our comprehensive REST API and WebSocket feeds. You can programmatically access portfolio data, price information, transaction history, and analytics. View our <a href="api-docs.html" style="color: var(--primary-color);">API Documentation</a> for details on endpoints, rate limits, and authentication.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>Why are my tokens showing incorrect values?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Price discrepancies can occur due to:
+                        <ul>
+                            <li>Low liquidity tokens with limited trading data</li>
+                            <li>Recently launched tokens not yet in our price feeds</li>
+                            <li>Network congestion delaying data updates</li>
+                        </ul>
+                        Try manually refreshing, or if the issue persists, contact support with the token contract address for investigation.
+                    </div>
+                </div>
+
+                <div class="faq-item" onclick="toggleFAQ(this)">
+                    <div class="faq-question">
+                        <span>How do I report a bug or request a feature?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        We love feedback! You can:
+                        <ul>
+                            <li>Click the feedback button in the bottom right corner of any page</li>
+                            <li>Email us at support@cryptohub.com</li>
+                            <li>Join our Discord community and post in #feedback channel</li>
+                            <li>Submit directly through Settings → Feedback</li>
+                        </ul>
+                        We review all submissions and prioritize based on user demand.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Section -->
+            <div class="help-section">
+                <h2>Still Have Questions?</h2>
+                <p>Can't find the answer you're looking for? Our support team is here to help you 24/7.</p>
+                <div class="help-buttons">
+                    <a href="support.html" class="help-btn primary">
+                        <i class="fas fa-headset"></i> Contact Support
+                    </a>
+                    <a href="documentation.html" class="help-btn secondary">
+                        <i class="fas fa-book"></i> View Documentation
+                    </a>
+                    <a href="blog.html" class="help-btn secondary">
+                        <i class="fas fa-graduation-cap"></i> Read Tutorials
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column"><a href="index.html" class="footer-logo"><i class="fas fa-cube"></i><span>CryptoHub</span></a><p>Your trusted source for cryptocurrency and NFT news, analytics, and portfolio management.</p><div class="social-links"><a href="#"><i class="fab fa-twitter"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-telegram"></i></a><a href="#"><i class="fab fa-discord"></i></a></div></div>
+                <div class="footer-column"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="integration.html">Integration</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="status.html">Status</a></li></ul></div>
+                <div class="footer-column"><h4>Resources</h4><ul><li><a href="documentation.html">Documentation</a></li><li><a href="api-docs.html">API Docs</a></li><li><a href="support.html">Support</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="404.html">404 Page</a></li></ul></div>
+                <div class="footer-column"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="cookies.html">Cookie Policy</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="compliance.html">Compliance</a></li><li><a href="security.html">Security</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ASR CryptoHub. All rights reserved.</p>
+                <p>Powered by ASR</p>
+                
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        function toggleFAQ(element) {
+            // Close all other FAQ items
+            const allFAQs = document.querySelectorAll('.faq-item');
+            allFAQs.forEach(faq => {
+                if (faq !== element && faq.classList.contains('active')) {
+                    faq.classList.remove('active');
+                }
+            });
+
+            // Toggle current FAQ
+            element.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

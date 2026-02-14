@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Documentation - CryptoHub</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .page-content { padding: 4rem 0; }
+        .api-section { background: var(--bg-secondary); padding: 2rem; border-radius: var(--radius-lg); margin-bottom: 2rem; }
+        .api-section h2 { color: var(--primary-color); margin-bottom: 1rem; }
+        .code-block { background: var(--bg-tertiary); padding: 1.5rem; border-radius: var(--radius-md); overflow-x: auto; margin: 1rem 0; font-family: 'Courier New', monospace; }
+        .endpoint { background: var(--bg-primary); padding: 1rem; border-left: 3px solid var(--primary-color); margin: 1rem 0; border-radius: var(--radius-sm); }
+        .method { display: inline-block; padding: 0.25rem 0.75rem; border-radius: var(--radius-sm); font-weight: 600; margin-right: 0.5rem; }
+        .method.get { background: #10b981; color: white; }
+        .method.post { background: #3b82f6; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>CryptoHub</span>
+                </a>
+                <ul class="nav-menu">
+                    <li class="dropdown"><a href="#">Home <i class="fas fa-chevron-down"></i></a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home Page 1</a></li>
+                            <li><a href="home2.html">Home Page 2</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="documentation.html">Docs</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i></button>
+                    <button class="rtl-toggle" id="rtlToggle"><i class="fas fa-align-right"></i></button>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                <button class="mobile-toggle" id="mobileToggle"><span></span><span></span><span></span></button>
+            </div>
+        </div>
+    </nav>
+    <section class="page-content">
+        <div class="container">
+            <h1 style="font-size: 2.5rem; margin-bottom: 2rem;">API Documentation</h1>
+            <div class="api-section">
+                <h2>Getting Started</h2>
+                <p>The CryptoHub API provides programmatic access to cryptocurrency market data, portfolio information, and more. All API requests require authentication using an API key.</p>
+                <h3 style="margin-top: 1.5rem;">Authentication</h3>
+                <div class="code-block">
+curl -H "Authorization: Bearer YOUR_API_KEY" \
+  https://api.cryptohub.com/v1/markets
+                </div>
+            </div>
+            <div class="api-section">
+                <h2>Endpoints</h2>
+                <div class="endpoint">
+                    <span class="method get">GET</span><strong>/v1/markets</strong>
+                    <p style="margin-top: 0.5rem; color: var(--text-secondary);">Get current market data for all cryptocurrencies</p>
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span><strong>/v1/markets/{symbol}</strong>
+                    <p style="margin-top: 0.5rem; color: var(--text-secondary);">Get market data for a specific cryptocurrency</p>
+                </div>
+                <div class="endpoint">
+                    <span class="method get">GET</span><strong>/v1/portfolio</strong>
+                    <p style="margin-top: 0.5rem; color: var(--text-secondary);">Get your portfolio data</p>
+                </div>
+                <div class="endpoint">
+                    <span class="method post">POST</span><strong>/v1/alerts</strong>
+                    <p style="margin-top: 0.5rem; color: var(--text-secondary);">Create a price alert</p>
+                </div>
+            </div>
+            <div class="api-section">
+                <h2>Rate Limits</h2>
+                <ul style="margin-left: 2rem;">
+                    <li>Free tier: 100 requests per hour</li>
+                    <li>Pro tier: 1,000 requests per hour</li>
+                    <li>Enterprise: Custom rate limits</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <a href="index.html" class="footer-logo"><i class="fas fa-cube"></i><span>CryptoHub</span></a>
+                    <p>Your trusted source for cryptocurrency and NFT news, analytics, and portfolio management.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column"><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="dashboard.html">Dashboard</a></li><li><a href="integration.html">Integration</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="status.html">Status</a></li></ul></div>
+                <div class="footer-column"><h4>Resources</h4><ul><li><a href="documentation.html">Documentation</a></li><li><a href="api-docs.html">API Docs</a></li><li><a href="support.html">Support</a></li><li><a href="blog.html">Blog</a></li><li><a href="faq.html">FAQ</a></li><li><a href="404.html">404 Page</a></li></ul></div>
+                <div class="footer-column"><h4>Legal</h4><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="cookies.html">Cookie Policy</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="compliance.html">Compliance</a></li><li><a href="security.html">Security</a></li></ul></div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 ASR CryptoHub. All rights reserved.</p>
+                <p>Powered by ASR</p>
+                
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>

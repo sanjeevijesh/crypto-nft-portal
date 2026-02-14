@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoHub - Cryptocurrency & NFT News Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-cube"></i>
+                    <span>CryptoHub</span>
+                </a>
+                
+                <ul class="nav-menu">
+                    <li class="dropdown">
+                        <a href="#" class="active">
+                            Home <i class="fas fa-chevron-down"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a href="index.html">Home Page 1</a></li>
+                            <li><a href="home2.html">Home Page 2</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="features.html">Features</a></li>
+                    <li><a href="pricing.html">Pricing</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="documentation.html">Docs</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="rtl-toggle" id="rtlToggle" aria-label="Toggle RTL">
+                        <i class="fas fa-align-right"></i>
+                    </button>
+                    <a href="signup.html" class="btn btn-primary">Sign Up</a>
+                </div>
+                
+                <button class="mobile-toggle" id="mobileToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">Track, Trade & Stay Informed on Crypto & NFTs</h1>
+                    <p class="hero-description">
+                        Your all-in-one platform for cryptocurrency news, market analysis, NFT tracking, and portfolio management. 
+                        Stay ahead of the market with real-time data and expert insights.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="signup.html" class="btn btn-primary btn-large">Get Started Free</a>
+                        <a href="features.html" class="btn btn-outline btn-large">Explore Features</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">10K+</div>
+                            <div class="stat-label">Active Users</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">$2.5B+</div>
+                            <div class="stat-label">Assets Tracked</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">150+</div>
+                            <div class="stat-label">Cryptocurrencies</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=1200&h=800&fit=crop&q=80" alt="Crypto Trading Dashboard" style="width: 100%; height: auto; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Overview -->
+    <section class="market-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Live Market Overview</h2>
+                <a href="#" class="view-all">View All Markets <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="market-grid">
+                <div class="market-card">
+                    <div class="market-header">
+                        <div class="market-icon">₿</div>
+                        <div class="market-info">
+                            <h3>Bitcoin</h3>
+                            <span class="market-symbol">BTC</span>
+                        </div>
+                    </div>
+                    <div class="market-price">$45,234.56</div>
+                    <div class="market-change positive">
+                        <i class="fas fa-arrow-up"></i> +5.67%
+                    </div>
+                </div>
+                
+                <div class="market-card">
+                    <div class="market-header">
+                        <div class="market-icon">Ξ</div>
+                        <div class="market-info">
+                            <h3>Ethereum</h3>
+                            <span class="market-symbol">ETH</span>
+                        </div>
+                    </div>
+                    <div class="market-price">$2,456.78</div>
+                    <div class="market-change positive">
+                        <i class="fas fa-arrow-up"></i> +3.24%
+                    </div>
+                </div>
+                
+                <div class="market-card">
+                    <div class="market-header">
+                        <div class="market-icon">⬡</div>
+                        <div class="market-info">
+                            <h3>Cardano</h3>
+                            <span class="market-symbol">ADA</span>
+                        </div>
+                    </div>
+                    <div class="market-price">$0.5623</div>
+                    <div class="market-change negative">
+                        <i class="fas fa-arrow-down"></i> -1.45%
+                    </div>
+                </div>
+                
+                <div class="market-card">
+                    <div class="market-header">
+                        <div class="market-icon">◎</div>
+                        <div class="market-info">
+                            <h3>Solana</h3>
+                            <span class="market-symbol">SOL</span>
+                        </div>
+                    </div>
+                    <div class="market-price">$98.34</div>
+                    <div class="market-change positive">
+                        <i class="fas fa-arrow-up"></i> +7.89%
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Why Choose CryptoHub?</h2>
+                <p class="section-subtitle">Everything you need to succeed in the crypto market, all in one place</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Real-Time Analytics</h3>
+                    <p>Advanced charting tools and live market data help you make informed trading decisions with confidence.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Portfolio Tracking</h3>
+                    <p>Monitor all your crypto investments in one place with comprehensive portfolio management and performance analytics.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-newspaper"></i>
+                    </div>
+                    <h3>Breaking News</h3>
+                    <p>Get instant access to breaking crypto news from verified sources worldwide, curated specifically for your interests.</p>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section class="news-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Latest Crypto News</h2>
+                <a href="blog.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;">
+                <article class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1621761191319-c6fb62004040?w=600&h=400&fit=crop&q=80" style="width: 100%; height: auto; border-radius: 12px; object-fit: cover;">
+                        <span class="news-badge">Featured</span>
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-category">Bitcoin</span>
+                            <span class="news-date">2 hours ago</span>
+                        </div>
+                        <h3>Bitcoin Surges Past $45K as Institutional Adoption Accelerates</h3>
+                        <p>Major financial institutions continue to embrace Bitcoin, driving unprecedented growth in cryptocurrency markets with record trading volumes.</p>
+                        <a href="blog.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1644361566696-3d442b5b482a?w=600&h=400&fit=crop&q=80" style="width: 100%; height: auto; border-radius: 12px; object-fit: cover;">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-category">NFT</span>
+                            <span class="news-date">5 hours ago</span>
+                        </div>
+                        <h3>Top NFT Collections See 300% Volume Increase This Week</h3>
+                        <p>The NFT marketplace experiences explosive growth as major brands and celebrities launch exclusive digital collections.</p>
+                        <a href="blog.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+                
+                <article class="news-card">
+                    <div class="news-image">
+                        <img src="https://images.unsplash.com/photo-1639762681485-074b7f938ba0?w=600&h=400&fit=crop&q=80" style="width: 100%; height: auto; border-radius: 12px; object-fit: cover;">
+                    </div>
+                    <div class="news-content">
+                        <div class="news-meta">
+                            <span class="news-category">Ethereum</span>
+                            <span class="news-date">8 hours ago</span>
+                        </div>
+                        <h3>Ethereum 2.0 Staking Reaches New All-Time High</h3>
+                        <p>Over 30 million ETH now staked as the network continues its transition to proof-of-stake consensus mechanism.</p>
+                        <a href="blog.html" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ready to Start Your Crypto Journey?</h2>
+                <p>Join thousands of investors who trust CryptoHub for their cryptocurrency and NFT intelligence needs.</p>
+                <a href="signup.html" class="btn btn-primary btn-large">Get Started Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <a href="index.html" class="footer-logo">
+                        <i class="fas fa-cube"></i>
+                        <span>CryptoHub</span>
+                    </a>
+                    <p>Your trusted source for cryptocurrency and NFT news, analytics, and portfolio management.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="#" aria-label="Discord"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="features.html">Features</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                        <li><a href="integration.html">Integration</a></li>
+                        <li><a href="changelog.html">Changelog</a></li>
+                        <li><a href="status.html">Status</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="documentation.html">Documentation</a></li>
+                        <li><a href="api-docs.html">API Docs</a></li>
+                        <li><a href="support.html">Support</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="404.html">404 Page</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="terms.html">Terms of Service</a></li>
+                        <li><a href="cookies.html">Cookie Policy</a></li>
+                        <li><a href="disclaimer.html">Disclaimer</a></li>
+                        <li><a href="compliance.html">Compliance</a></li>
+                        <li><a href="security.html">Security</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 ASR CryptoHub. All rights reserved.</p>
+                <p>Powered by ASR</p>
+                
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
